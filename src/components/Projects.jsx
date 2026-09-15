@@ -488,6 +488,7 @@ const Projects = () => {
                     lineHeight: 1.8,
                     fontSize: { xs: '0.92rem', md: '0.98rem' },
                     mb: 3.5,
+                    textAlign: 'justify',
                   }}
                 >
                   {selectedProject.description}

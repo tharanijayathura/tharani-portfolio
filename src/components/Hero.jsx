@@ -110,7 +110,7 @@ const Hero = () => {
               <Box sx={{ mb: 2.5, display: 'inline-flex', flexWrap: 'wrap', gap: 1, justifyContent: { xs: 'center', md: 'flex-start' } }}>
                 <Chip
                   icon={<Security sx={{ fontSize: '0.9rem !important', color: '#0284c7' }} />}
-                  label="Cyber Security Intern"
+                  label="Completed Cyber Security Internship"
                   size="small"
                   sx={{
                     backgroundColor: 'rgba(2, 132, 199, 0.08)',
@@ -225,9 +225,10 @@ const Hero = () => {
                   mb: { xs: 6, md: 8 },
                   maxWidth: { xs: '100%', md: '440px', lg: '520px' },
                   lineHeight: 1.55,
+                  textAlign: 'justify',
                 }}
               >
-                — I'm Tharani Jayathura, an IT & Management undergraduate at the University of Moratuwa and a Cyber Security Intern passionate about vulnerability assessment, cloud computing, and building secure full-stack web & mobile applications.
+                — I'm Tharani Jayathura, an IT & Management undergraduate at the University of Moratuwa who has completed a Cyber Security Internship. I am passionate about vulnerability assessment, cloud computing, and building secure full-stack web & mobile applications.
               </Typography>
 
               {/* Scroll down trigger */}

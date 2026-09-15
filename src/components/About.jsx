@@ -9,7 +9,7 @@ import {
   useTheme,
   Chip
 } from '@mui/material';
-import { School, Code, Security } from '@mui/icons-material';
+import { School, Code, Security, EmojiEvents } from '@mui/icons-material';
 
 const About = () => {
   const theme = useTheme();
@@ -22,26 +22,45 @@ const About = () => {
   };
 
   const skills = [
-    "JavaScript", "React", "Node.js", "Python", "Java", "TypeScript",
-    "MySQL", "MongoDB", "Laravel", "Spring Boot", "Cybersecurity",
-    "Network Security", "Git", "Figma"
+    { name: "React.js", highlight: true },
+    { name: "React Native", highlight: true },
+    { name: "Node.js", highlight: true },
+    { name: "Express.js", highlight: true },
+    { name: "MongoDB", highlight: true },
+    { name: "JavaScript", highlight: true },
+    { name: "TypeScript", highlight: true },
+    { name: "Firebase", highlight: true },
+    { name: "Cybersecurity", highlight: true },
+    { name: "MySQL", highlight: false },
+    { name: "Java", highlight: false },
+    { name: "C# (.NET 9.0)", highlight: false },
+    { name: "Blazor", highlight: false },
+    { name: "Tailwind CSS", highlight: false },
+    { name: "Bootstrap", highlight: false },
+    { name: "OpenAI API", highlight: false },
+    { name: "Socket.IO", highlight: false },
+    { name: "Vulnerability Assessment", highlight: false },
+    { name: "Network Security", highlight: false },
+    { name: "Git", highlight: false },
+    { name: "Expo", highlight: false },
+    { name: "Figma", highlight: false },
   ];
 
   const bulletItems = [
     {
       icon: <School sx={{ fontSize: '1.1rem' }} />,
       title: "BSc (Hons) in IT & Management",
-      desc: "Undergraduate at the University of Moratuwa (2023 – Present), specializing in technology integration and enterprise operations."
+      desc: "Undergraduate at the University of Moratuwa (2023 – Present), specializing in enterprise technology systems, IT architecture, and secure software engineering."
     },
     {
       icon: <Security sx={{ fontSize: '1.1rem' }} />,
-      title: "Cyber Security Intern",
-      desc: "Currently working in security analysis, vulnerability assessments, penetration testing, and secure code defense strategies."
+      title: "Completed Cyber Security Internship",
+      desc: "Completed hands-on industry experience conducting vulnerability assessments, penetration testing, security risk analysis, and secure code defense strategies across enterprise platforms."
     },
     {
       icon: <Code sx={{ fontSize: '1.1rem' }} />,
-      title: "Full-Stack Development",
-      desc: "Proficient in building secure REST APIs and interfaces using MERN Stack, React Native, Laravel, and Spring Boot."
+      title: "Full-Stack & Mobile Development",
+      desc: "Author of 17+ public GitHub repositories building secure REST APIs, web apps, AI tools, and cross-platform mobile apps using MERN, React Native, Laravel & .NET."
     },
   ];
 
@@ -193,9 +212,10 @@ const About = () => {
                   lineHeight: 1.85,
                   fontSize: { xs: '1rem', md: '1.1rem' },
                   fontWeight: 400,
+                  textAlign: 'justify',
                 }}
               >
-                I am an <strong style={{ color: accentColor }}>IT &amp; Management undergraduate</strong> at the University of Moratuwa, currently working as a <strong style={{ color: accentColor }}>Cyber Security Intern</strong>. I am passionate about building robust, high-performance full-stack applications while incorporating cybersecurity principles into every layer of development. My technical toolkit spans the MERN stack, Laravel, Spring Boot, and React Native — and I bring a security-first mindset to everything I build.
+                I am an <strong style={{ color: accentColor }}>IT &amp; Management undergraduate</strong> at the University of Moratuwa, having completed a <strong style={{ color: accentColor }}>Cyber Security Internship</strong>. I am passionate about building robust, high-performance full-stack applications while incorporating cybersecurity principles into every layer of development. My technical toolkit spans 17+ public GitHub projects including MERN stack, Laravel, Spring Boot, React Native, and C#/.NET — and I bring a security-first mindset to everything I build. Outside tech, I am a 2× SLUG Colours Awardee in Elle and Fit Sixes 2K25 Player of the Series in Cricket.
               </Typography>
             </Box>
 
@@ -218,25 +238,17 @@ const About = () => {
             >
               {/* Stat 1 */}
               <Box>
-                <Box sx={{
-                  width: 44, height: 44, borderRadius: '50%',
-                  background: isDark ? 'rgba(100, 255, 218, 0.08)' : 'rgba(25, 118, 210, 0.06)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: accentColor, mb: 2,
-                }}>
-                  <Security />
-                </Box>
                 <Typography variant="h3" sx={{
                   fontWeight: 800, fontSize: '2.8rem',
                   mb: 0.5, lineHeight: 1,
                   ...headingTheme,
                 }}>
-                  100%
+                  17+
                 </Typography>
                 <Typography variant="body2" sx={{
                   color: isDark ? '#8892b0' : '#64748b', lineHeight: 1.6,
                 }}>
-                  Commitment to secure-by-design coding and proactive threat mitigation.
+                  GitHub Projects &amp; Repositories created across web, mobile, and security domain.
                 </Typography>
               </Box>
 
@@ -247,12 +259,12 @@ const About = () => {
                   mb: 0.5, lineHeight: 1,
                   ...headingTheme,
                 }}>
-                  14+
+                  7+
                 </Typography>
                 <Typography variant="body2" sx={{
                   color: isDark ? '#8892b0' : '#64748b', lineHeight: 1.6,
                 }}>
-                  Technologies and frameworks mastered across front-end, back-end, and security.
+                  Industry certifications, honours &amp; SLUG Colours Awards for excellence.
                 </Typography>
               </Box>
             </Box>
@@ -305,6 +317,7 @@ const About = () => {
                 <Typography variant="body2" sx={{
                   color: isDark ? '#8892b0' : '#64748b',
                   lineHeight: 1.6, fontSize: '0.88rem',
+                  textAlign: 'justify',
                 }}>
                   {item.desc}
                 </Typography>
@@ -338,19 +351,26 @@ const About = () => {
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
               {skills.map((s) => (
                 <Chip
-                  key={s}
-                  label={s}
+                  key={s.name}
+                  label={s.highlight ? `★ ${s.name}` : s.name}
                   size="small"
                   sx={{
-                    backgroundColor: isDark ? 'rgba(100, 255, 218, 0.04)' : 'rgba(25, 118, 210, 0.04)',
+                    backgroundColor: s.highlight
+                      ? (isDark ? 'rgba(100, 255, 218, 0.12)' : 'rgba(25, 118, 210, 0.1)')
+                      : (isDark ? 'rgba(100, 255, 218, 0.04)' : 'rgba(25, 118, 210, 0.04)'),
                     color: isDark ? '#64ffda' : '#1976d2',
-                    border: isDark ? '1px solid rgba(100, 255, 218, 0.12)' : '1px solid rgba(25, 118, 210, 0.12)',
-                    fontWeight: 600,
+                    border: s.highlight
+                      ? (isDark ? '1.5px solid #64ffda' : '1.5px solid #1976d2')
+                      : (isDark ? '1px solid rgba(100, 255, 218, 0.12)' : '1px solid rgba(25, 118, 210, 0.12)'),
+                    fontWeight: s.highlight ? 700 : 500,
                     fontSize: '0.75rem',
                     transition: 'all 0.2s ease',
+                    boxShadow: s.highlight
+                      ? (isDark ? '0 0 10px rgba(100, 255, 218, 0.25)' : '0 0 10px rgba(25, 118, 210, 0.15)')
+                      : 'none',
                     '&:hover': {
-                      backgroundColor: isDark ? 'rgba(100, 255, 218, 0.12)' : 'rgba(25, 118, 210, 0.12)',
-                      transform: 'scale(1.04)',
+                      backgroundColor: isDark ? 'rgba(100, 255, 218, 0.2)' : 'rgba(25, 118, 210, 0.2)',
+                      transform: 'scale(1.05)',
                     }
                   }}
                 />
