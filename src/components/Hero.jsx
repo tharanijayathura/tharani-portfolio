@@ -1,11 +1,10 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { TypeAnimation } from 'react-type-animation';
-import { Box, Typography, Button, Container, useTheme } from '@mui/material';
-import { Typewriter } from 'react-simple-typewriter';
+import { Box, Typography, Container, useTheme, useMediaQuery, Grid, Chip } from '@mui/material';
+import { Security, School } from '@mui/icons-material';
 
 const Hero = () => {
   const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   return (
     <Box
@@ -16,17 +15,20 @@ const Hero = () => {
         alignItems: 'center',
         position: 'relative',
         overflow: 'hidden',
-        pt: 10,
+        pt: { xs: 14, md: 10 },
+        pb: { xs: 0, md: 0 }, // Bleed off bottom
+        background: '#f5f5f7', // Fixed light mode background
+        transition: 'background 0.3s ease',
       }}
     >
-      {/* 🔹 Background Video */}
+      {/* 🎥 Background Video */}
       <Box
         component="video"
-        src="/images/vd.mp4"
         autoPlay
-        muted
         loop
+        muted
         playsInline
+        src="/images/vd.mp4"
         sx={{
           position: 'absolute',
           top: 0,
@@ -35,243 +37,245 @@ const Hero = () => {
           height: '100%',
           objectFit: 'cover',
           zIndex: 0,
+          opacity: 0,
+          pointerEvents: 'none',
+          transition: 'opacity 0.6s ease-in-out',
         }}
       />
 
-      {/* 🔹 Dark Overlay */}
+      {/* Dark overlay */}
       <Box
         sx={{
           position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          background: theme.palette.mode === 'dark'
-            ? 'linear-gradient(135deg, rgba(10, 25, 47, 0.9), rgba(10, 25, 47, 0.6))'
-            : 'linear-gradient(135deg, rgba(245, 247, 250, 0.85), rgba(232, 236, 241, 0.7))',
+          inset: 0,
+          background: 'linear-gradient(to bottom, rgba(11, 15, 25, 0.5) 0%, #0b0f19 100%)',
           zIndex: 1,
+          opacity: 0,
+          pointerEvents: 'none',
+          transition: 'opacity 0.6s ease-in-out',
         }}
       />
 
-      {/* 🔹 Light Animated Circle */}
-      <Box
-        component={motion.div}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.2 }}
-        transition={{ duration: 1.5 }}
-        sx={{
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: '100%',
-          height: '100%',
-          background: `radial-gradient(circle at center, ${theme.palette.primary.main} 0%, transparent 70%)`,
-          zIndex: 1,
-        }}
-      />
-
-      {/* 🔹 Foreground Content */}
-      <Container
-        maxWidth="lg"
-        sx={{
-          position: 'relative',
-          zIndex: 2,
-          display: 'flex',
-          flexDirection: { xs: 'column', md: 'row' },
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 6,
-        }}
-      >
-        {/* Left Text */}
-        <Box sx={{ maxWidth: { md: '60%' } }}>
+      {/* Side vertical text labels - mockup style */}
+      {!isMobile && (
+        <>
           <Typography
-            variant="h6"
-            component={motion.div}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            sx={{
-              color: theme.palette.primary.main,
-              mb: 2,
-              fontFamily: '"SF Mono", "Fira Code", "Fira Mono", monospace',
-            }}
-          >
-            Hi, my name is
-          </Typography>
-
-          <Typography
-            variant="h1"
-            component={motion.h1}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            sx={{
-              fontWeight: 800,
-              mb: 2,
-              background: 'linear-gradient(90deg, #64ffda, #90caf9)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-            }}
-          >
-            Tharani Jayathura.
-          </Typography>
-
-          <Typography
-          variant="h2"
-          component={motion.h2}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          sx={{
-            color: theme.palette.mode === 'dark' ? theme.palette.text.secondary : theme.palette.text.primary,
-            fontWeight: 700,
-            mb: 3,
-          }}
-        >
-  <Typewriter
-    words={[
-      'I build things for the web.',
-      'I develop full-stack applications.',
-      'I create modern user interfaces.',
-      'I solve complex problems.',
-    ]}
-    loop={0}             // play once; use Infinity to loop forever
-    cursor
-    cursorStyle="|"
-    typeSpeed={50}       // typing speed
-    deleteSpeed={5}     // speed at which previous text disappears
-    delaySpeed={1500}    // pause before next phrase
-  />
-</Typography>
-
-
-          <Typography
-            component={motion.p}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            variant="body1"
-            sx={{
-              color: theme.palette.mode === 'dark' ? theme.palette.text.secondary : theme.palette.text.primary,
-              maxWidth: '600px',
-              mb: 4,
-              lineHeight: 1.6,
-            }}
-          >
-            I’m an IT undergraduate at the University of Moratuwa who loves crafting meaningful digital experiences. I focus on writing clean, maintainable code while designing products that are intuitive, accessible, and user-friendly.
-          </Typography>
-
-          <Box
-            component={motion.div}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            sx={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}
-          >
-            <Button
-              variant="contained"
-              href="#contact"
-              sx={{
-                background: theme.palette.gradient.primary,
-                color: '#0a192f',
-                fontWeight: 'bold',
-                px: 4,
-                py: 1.5,
-                '&:hover': {
-                  boxShadow: `0 0 20px ${theme.palette.primary.main}80`,
-                },
-              }}
-            >
-              Get In Touch
-            </Button>
-            <Button
-              variant="outlined"
-              href="#projects"
-              sx={{
-                color: theme.palette.primary.main,
-                borderColor: theme.palette.primary.main,
-                px: 4,
-                py: 1.5,
-                '&:hover': {
-                  backgroundColor: 'rgba(100, 255, 218, 0.1)',
-                },
-              }}
-            >
-              View My Work
-            </Button>
-          </Box>
-        </Box>
-
-        {/* Right Profile Image */}
-        <Box
-          component={motion.div}
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.7 }}
-          sx={{
-            position: 'relative',
-            width: { xs: '78%', sm: '56%', md: '360px' },
-            height: { xs: '78%', sm: '56%', md: '360px' },
-            maxWidth: '100%',
-            mt: { xs: 6, md: 0 },
-            borderRadius: '24px',
-            overflow: 'visible',
-          }}
-        >
-          <Box
             sx={{
               position: 'absolute',
-              inset: '-10px',
-              borderRadius: '28px',
-              background: theme.palette.gradient.primary,
-              opacity: 0.35,
-              filter: 'blur(18px)',
-              zIndex: -2,
+              left: '40px',
+              top: '200px',
+              transform: 'rotate(-90deg) translateX(-50%)',
+              transformOrigin: 'left center',
+              color: '#64748b',
+              fontSize: '0.75rem',
+              fontWeight: 600,
+              letterSpacing: '0.25em',
+              textTransform: 'uppercase',
+              opacity: 0.5,
+              fontFamily: '"SF Mono", "Fira Code", monospace',
+              zIndex: 2,
             }}
-          />
-          <Box
+          >
+            Software Developer
+          </Typography>
+          <Typography
             sx={{
               position: 'absolute',
-              inset: '-4px',
-              borderRadius: '26px',
-              background: `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.secondary?.main || '#90caf9'})`,
-              opacity: 0.9,
-              zIndex: -1,
+              left: '40px',
+              bottom: '120px',
+              transform: 'rotate(-90deg)',
+              transformOrigin: 'left center',
+              color: '#64748b',
+              fontSize: '0.75rem',
+              fontWeight: 600,
+              letterSpacing: '0.2em',
+              opacity: 0.5,
+              fontFamily: '"SF Mono", "Fira Code", monospace',
+              zIndex: 2,
             }}
-          />
-          <Box
-            sx={{
-              position: 'absolute',
-              inset: 0,
-              borderRadius: '24px',
-              background: theme.palette.mode === 'dark'
-                ? 'linear-gradient(135deg, rgba(10, 25, 47, 0.55), rgba(10, 25, 47, 0.25))'
-                : 'linear-gradient(135deg, rgba(245, 247, 250, 0.75), rgba(232, 236, 241, 0.55))',
-              filter: 'blur(10px)',
-              zIndex: -1,
-            }}
-          />
-          <Box
-            component="img"
-            src="/images/DSC_8895.JPG"
-            alt="Tharani Jayathura portrait"
-            loading="eager"
-            fetchpriority="high"
-            sx={{
-              width: '100%',
-              height: '100%',
-              borderRadius: '20px',
-              objectFit: 'cover',
-              objectPosition: '50% 40%',
-              border: `2px solid ${theme.palette.primary.main}66`,
-              boxShadow: `0 18px 45px ${theme.palette.primary.main}33`,
-              backgroundColor: theme.palette.mode === 'dark' ? '#0a192f' : '#ffffff',
-            }}
-          />
-        </Box>
+          >
+            {new Date().getFullYear()}
+          </Typography>
+        </>
+      )}
+
+      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2, height: '100%' }}>
+        <Grid container alignItems="center" sx={{ minHeight: '100vh' }}>
+          {/* Left Column - Stats, Greeting and Title */}
+          <Grid item xs={12} md={7} sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', py: { xs: 4, md: 8 } }}>
+            <Box sx={{ textAlign: { xs: 'center', md: 'left' } }}>
+              
+              {/* Internship & University Badges */}
+              <Box sx={{ mb: 2.5, display: 'inline-flex', flexWrap: 'wrap', gap: 1, justifyContent: { xs: 'center', md: 'flex-start' } }}>
+                <Chip
+                  icon={<Security sx={{ fontSize: '0.9rem !important', color: '#0284c7' }} />}
+                  label="Cyber Security Intern"
+                  size="small"
+                  sx={{
+                    backgroundColor: 'rgba(2, 132, 199, 0.08)',
+                    color: '#0369a1',
+                    border: '1px solid rgba(2, 132, 199, 0.2)',
+                    fontWeight: 600,
+                    fontSize: '0.75rem',
+                    letterSpacing: '0.02em',
+                    px: 0.5,
+                  }}
+                />
+                <Chip
+                  icon={<School sx={{ fontSize: '0.9rem !important', color: '#059669' }} />}
+                  label="University of Moratuwa"
+                  size="small"
+                  sx={{
+                    backgroundColor: 'rgba(5, 150, 105, 0.08)',
+                    color: '#047857',
+                    border: '1px solid rgba(5, 150, 105, 0.2)',
+                    fontWeight: 600,
+                    fontSize: '0.75rem',
+                    letterSpacing: '0.02em',
+                    px: 0.5,
+                  }}
+                />
+              </Box>
+
+              {/* Stats - Mockup Style */}
+              <Box 
+                sx={{ 
+                  display: 'flex', 
+                  gap: { xs: 4, sm: 6 }, 
+                  mb: { xs: 5, md: 6 }, 
+                  justifyContent: { xs: 'center', md: 'flex-start' } 
+                }}
+              >
+                <Box>
+                  <Typography 
+                    variant="h3" 
+                    sx={{ 
+                      fontWeight: 300, 
+                      color: '#0a192f',
+                      fontSize: { xs: '2.25rem', md: '3rem' } 
+                    }}
+                  >
+                    +7
+                  </Typography>
+                  <Typography 
+                    variant="caption" 
+                    sx={{ 
+                      color: '#64748b', 
+                      textTransform: 'uppercase', 
+                      letterSpacing: '0.08em',
+                      display: 'block',
+                      mt: 0.5,
+                      fontWeight: 600
+                    }}
+                  >
+                    Projects completed
+                  </Typography>
+                </Box>
+                <Box>
+                  <Typography 
+                    variant="h3" 
+                    sx={{ 
+                      fontWeight: 300, 
+                      color: '#0a192f',
+                      fontSize: { xs: '2.25rem', md: '3rem' } 
+                    }}
+                  >
+                    +3
+                  </Typography>
+                  <Typography 
+                    variant="caption" 
+                    sx={{ 
+                      color: '#64748b', 
+                      textTransform: 'uppercase', 
+                      letterSpacing: '0.08em',
+                      display: 'block',
+                      mt: 0.5,
+                      fontWeight: 600
+                    }}
+                  >
+                    Certifications earned
+                  </Typography>
+                </Box>
+              </Box>
+
+              {/* Main Hello Headline */}
+              <Typography
+                variant="h1"
+                component="h1"
+                sx={{
+                  fontWeight: 400,
+                  fontSize: { xs: '4.5rem', sm: '6rem', md: '7.5rem', lg: '8.5rem' },
+                  lineHeight: 0.95,
+                  color: '#000000',
+                  letterSpacing: '-0.03em',
+                  mb: 2.5,
+                }}
+              >
+                Hello
+              </Typography>
+
+              {/* Subheading/Tagline */}
+              <Typography
+                variant="subtitle1"
+                sx={{
+                  color: '#475569',
+                  fontWeight: 500,
+                  fontSize: { xs: '1.05rem', sm: '1.15rem', md: '1.2rem' },
+                  mb: { xs: 6, md: 8 },
+                  maxWidth: { xs: '100%', md: '440px', lg: '520px' },
+                  lineHeight: 1.55,
+                }}
+              >
+                — I'm Tharani Jayathura, an IT & Management undergraduate at the University of Moratuwa and a Cyber Security Intern passionate about vulnerability assessment, cloud computing, and building secure full-stack web & mobile applications.
+              </Typography>
+
+              {/* Scroll down trigger */}
+              <Box 
+                component="a" 
+                href="#about"
+                sx={{ 
+                  display: 'inline-flex', 
+                  alignItems: 'center', 
+                  gap: 1, 
+                  color: '#64748b', 
+                  textDecoration: 'none',
+                  fontWeight: 600, 
+                  fontSize: '0.875rem',
+                  letterSpacing: '0.05em',
+                  '&:hover': { color: theme.palette.primary.main },
+                  transition: 'color 0.2s ease',
+                  cursor: 'pointer'
+                }}
+              >
+                Scroll down <span style={{ fontSize: '1.1rem' }}>↓</span>
+              </Box>
+
+            </Box>
+          </Grid>
+        </Grid>
       </Container>
+
+      {/* Right Column - Large Cutout portrait bleeding off the bottom */}
+      <Box
+        component="img"
+        src="/images/tharani_cutout.png"
+        alt="Tharani Jayathura portrait"
+        sx={{
+          position: { xs: 'relative', md: 'absolute' },
+          bottom: { xs: 0, md: '-55px' },
+          right: { md: '6%', lg: '10%' },
+          height: { xs: '380px', sm: '490px', md: '90vh', lg: '100vh' },
+          width: { xs: '100%', md: 'auto' },
+          maxHeight: { xs: '55vh', md: '100%' },
+          objectFit: 'contain',
+          objectPosition: { xs: 'bottom center', md: 'bottom right' },
+          filter: 'grayscale(100%) contrast(1.12) brightness(1.02)',
+          zIndex: 2,
+          mt: { xs: 4, md: 0 },
+          pointerEvents: 'none',
+          display: 'block',
+        }}
+      />
     </Box>
   );
 };

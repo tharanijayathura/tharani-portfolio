@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ThemeProvider, CssBaseline } from '@mui/material';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -10,12 +10,13 @@ import Footer from './components/Footer';
 import getTheme from './theme';
 import Achievements from "./components/Achievements";
 import Stats from "./components/Stats";
+import GitHubContributions from "./components/GitHubContributions";
 
 function App() {
-  // Get theme from localStorage or default to 'dark'
+  // Get theme from localStorage or default to 'light'
   const [mode, setMode] = useState(() => {
     const savedMode = localStorage.getItem('themeMode');
-    return savedMode || 'dark';
+    return savedMode || 'light';
   });
 
   const theme = getTheme(mode);
@@ -34,6 +35,7 @@ function App() {
       <About />
       <Skills />
       <Projects />
+      <GitHubContributions />
       <Achievements />
       <Stats />
       <Contact />

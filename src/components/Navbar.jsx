@@ -78,9 +78,12 @@ const Navbar = ({ mode, toggleTheme }) => {
             href="#home"
             sx={{
               fontWeight: 'bold',
-              background: 'linear-gradient(90deg, #64ffda, #90caf9)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
+              background: mode === 'dark' 
+                ? 'linear-gradient(90deg, #64ffda, #3b82f6)' 
+                : 'none',
+              WebkitBackgroundClip: mode === 'dark' ? 'text' : 'initial',
+              WebkitTextFillColor: mode === 'dark' ? 'transparent' : 'initial',
+              color: mode === 'dark' ? 'transparent' : '#000000', // Solid black in light mode
               fontSize: { xs: '1.3rem', sm: '1.5rem' },
               letterSpacing: '0.05em',
               textDecoration: 'none',
@@ -159,12 +162,14 @@ const Navbar = ({ mode, toggleTheme }) => {
               download="Tharani_Jayathura_Resume.pdf"
               sx={{
                 ml: 2,
-                color: theme.palette.primary.main,
-                borderColor: theme.palette.primary.main,
+                color: mode === 'dark' ? '#64ffda' : '#000000',
+                borderColor: mode === 'dark' ? '#64ffda' : '#000000',
                 '&:hover': {
-                  backgroundColor: `${theme.palette.primary.main}1A`,
-                  borderColor: theme.palette.primary.main,
+                  backgroundColor: mode === 'dark' ? 'rgba(100, 255, 218, 0.1)' : '#000000',
+                  color: mode === 'dark' ? '#64ffda' : '#ffffff',
+                  borderColor: mode === 'dark' ? '#64ffda' : '#000000',
                 },
+                transition: 'all 0.2s ease-in-out',
               }}
             >
               Resume
@@ -275,11 +280,14 @@ const Navbar = ({ mode, toggleTheme }) => {
                 download="Tharani_Jayathura_Resume.pdf"
                 fullWidth
                 sx={{
-                  color: theme.palette.primary.main,
-                  borderColor: theme.palette.primary.main,
+                  color: mode === 'dark' ? '#64ffda' : '#000000',
+                  borderColor: mode === 'dark' ? '#64ffda' : '#000000',
                   '&:hover': {
-                    backgroundColor: `${theme.palette.primary.main}1A`,
+                    backgroundColor: mode === 'dark' ? 'rgba(100, 255, 218, 0.1)' : '#000000',
+                    color: mode === 'dark' ? '#64ffda' : '#ffffff',
+                    borderColor: mode === 'dark' ? '#64ffda' : '#000000',
                   },
+                  transition: 'all 0.2s ease-in-out',
                 }}
               >
                 Resume

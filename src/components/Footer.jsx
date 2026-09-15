@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Typography, IconButton, Link, useTheme } from '@mui/material';
-import { GitHub, LinkedIn, Email } from '@mui/icons-material';
+import { GitHub, LinkedIn, Email, WhatsApp } from '@mui/icons-material';
 
 const Footer = () => {
   const theme = useTheme();
@@ -42,6 +42,14 @@ const Footer = () => {
           sx={{ color: theme.palette.text.secondary, '&:hover': { color: theme.palette.primary.main } }}
         >
           <Email fontSize="small" />
+        </IconButton>
+        <IconButton 
+          href="https://wa.me/94712599785" 
+          target="_blank"
+          aria-label="WhatsApp"
+          sx={{ color: theme.palette.text.secondary, '&:hover': { color: theme.palette.primary.main } }}
+        >
+          <WhatsApp fontSize="small" />
         </IconButton>
       </Box>
 

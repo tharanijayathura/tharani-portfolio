@@ -7,70 +7,15 @@ import {
   Paper,
   Stack,
   Chip,
-  Divider,
   Avatar,
   Button,
-  Collapse,
+  useTheme,
 } from "@mui/material";
 import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useInView } from 'react-intersection-observer';
 
-// All 6 awards
 const awards = [
-  {
-    id: "a1",
-    title: "Colours Award - 2023",
-    org: "Sri Lankan University Games (SLUG)",
-    year: "2023",
-    category: "Elle",
-    place: "",
-    photo: "images/colours 1.jpeg",
-  },
-  {
-    id: "a2",
-    title: "School Athletics Meet",
-    org: "Inter-School Athletics",
-    year: "2012-2018",
-    category: "Sports — Long Jump, Volleyball, Relay, 100m",
-    place: " ",
-    photo: "images/school meet.jpeg",
-  },
-  {
-    id: "a3",
-    title: "Art Competition – 2nd Place",
-    org: "Fashion Bug Art Contest 😁",
-    year: "2014",
-    category: "Art",
-    place: "Silver",
-    photo: "/images/fb.jpeg",
-  },
-  {
-    id: "a4",
-    title: "English Language Proficiency",
-    org: "NIBM",
-    year: "2022",
-    category: "Academic",
-    place: "Merit",
-    photo: "images/nibm.jpeg",
-  },
-  {
-    id: "a5",
-    title: "Colours Award - 2025",
-    org: "Sri Lankan University Games (SLUG)",
-    year: "2025",
-    category: "Elle",
-    place: "",
-    photo: "images/colours25.jpg",
-  },
-  {
-    id: "a6",
-    title: "Full Stack Mobile and Web Development",
-    org: "Udemy",
-    year: "2025",
-    category: "Academic",
-    place: "",
-    photo: "images/udemy cer.PNG",
-  },
   {
     id: "a7",
     title: "Player of the Series - Women's Category",
@@ -78,228 +23,301 @@ const awards = [
     year: "2025",
     category: "Sports — Cricket",
     place: "🏆",
-    photo: "images/fit-sixes.jpg",
+    photo: "/images/fit-sixes.jpg",
+  },
+  {
+    id: "a5",
+    title: "Colours Award - 2025",
+    org: "Sri Lankan University Games (SLUG)",
+    year: "2025",
+    category: "Elle",
+    place: "🎖️",
+    photo: "/images/colours25.jpg",
+  },
+  {
+    id: "a6",
+    title: "Full Stack Mobile and Web Development",
+    org: "Udemy",
+    year: "2025",
+    category: "Academic",
+    place: "🎓",
+    photo: "/images/udemy cer.PNG",
+  },
+  {
+    id: "a1",
+    title: "Colours Award - 2023",
+    org: "Sri Lankan University Games (SLUG)",
+    year: "2023",
+    category: "Elle",
+    place: "🎖️",
+    photo: "/images/colours_1.jpg",
+  },
+  {
+    id: "a4",
+    title: "English Language Proficiency",
+    org: "NIBM",
+    year: "2022",
+    category: "Academic",
+    place: "✍️",
+    photo: "/images/nibm.jpeg",
+  },
+  {
+    id: "a2",
+    title: "School Athletics Meet",
+    org: "Inter-School Athletics",
+    year: "2012-2018",
+    category: "Sports — Athletics & Volleyball",
+    place: "🏃‍♀️",
+    photo: "/images/school meet.jpeg",
+  },
+  {
+    id: "a3",
+    title: "Art Competition – 2nd Place",
+    org: "Fashion Bug Art Contest",
+    year: "2014",
+    category: "Art",
+    place: "🥈",
+    photo: "/images/fb.jpeg",
   },
 ];
 
-const cardSx = {
-  p: 2.5,
-  bgcolor: "rgba(10,25,47,.65)",
-  border: "1px solid rgba(100,255,218,.16)",
-  borderRadius: 3,
-  backdropFilter: "blur(8px)",
-  transition: "all .25s ease",
-  height: "100%",
-  "&:hover": {
-    transform: "translateY(-6px)",
-    borderColor: "rgba(144,202,249,.35)",
-    boxShadow: "0 10px 30px rgba(100,255,218,.08)",
-  },
-};
+export default function Achievements() {
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
+  const [showAll, setShowAll] = useState(false);
+  const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
 
-export default function Awards() {
-  const [open, setOpen] = useState(false);
+  const displayedAwards = showAll ? awards : awards.slice(0, 3);
+  const accent = isDark ? '#64ffda' : '#1976d2';
 
-  const variants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0 },
+  const headingStyle = {
+    background: isDark ? 'linear-gradient(90deg, #64ffda, #3b82f6)' : 'none',
+    WebkitBackgroundClip: isDark ? 'text' : 'initial',
+    WebkitTextFillColor: isDark ? 'transparent' : 'initial',
+    color: isDark ? 'transparent' : '#000000',
+  };
+
+  const fadeUp = {
+    hidden: { opacity: 0, y: 30 },
+    show: { opacity: 1, y: 0 },
+  };
+
+  const cardSx = {
+    p: 2,
+    backgroundColor: isDark ? 'rgba(17, 34, 64, 0.4)' : 'rgba(255, 255, 255, 0.45)',
+    backdropFilter: 'blur(14px)',
+    WebkitBackdropFilter: 'blur(14px)',
+    border: isDark
+      ? '1px solid rgba(100, 255, 218, 0.12)'
+      : '1px solid rgba(255, 255, 255, 0.5)',
+    borderRadius: '16px',
+    boxShadow: isDark
+      ? '0 12px 40px rgba(0, 0, 0, 0.35)'
+      : '0 12px 40px rgba(0, 0, 0, 0.06)',
+    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+    height: "100%",
+    display: 'flex',
+    flexDirection: 'column',
+    "&:hover": {
+      transform: "translateY(-6px)",
+      borderColor: isDark ? 'rgba(100, 255, 218, 0.3)' : 'rgba(25, 118, 210, 0.3)',
+      boxShadow: isDark
+        ? '0 16px 40px rgba(100, 255, 218, 0.1)'
+        : '0 16px 40px rgba(25, 118, 210, 0.08)',
+    },
   };
 
   return (
     <Box
       id="awards"
+      ref={ref}
       sx={{
         py: { xs: 8, md: 12 },
-        background: "linear-gradient(180deg, #0a192f 0%, #0b1d3b 100%)",
-        borderTop: "1px solid rgba(100,255,218,.12)",
+        background: isDark
+          ? 'linear-gradient(180deg, #0a192f 0%, #091829 100%)'
+          : 'linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%)',
+        transition: 'background 0.3s ease',
+        overflow: 'hidden',
       }}
     >
       <Container maxWidth="lg">
-        {/* Topic + Toggle */}
-        <Box sx={{ textAlign: "center", mb: 3 }}>
+        {/* Topic + Intro */}
+        <Box
+          component={motion.div}
+          variants={fadeUp}
+          initial="hidden"
+          animate={inView ? 'show' : 'hidden'}
+          transition={{ duration: 0.55 }}
+          sx={{ mb: 6 }}
+        >
           <Typography
             variant="h2"
-            component={motion.h2}
-            initial="hidden"
-            animate="visible"
-            variants={variants}
-            transition={{ duration: 0.6 }}
             sx={{
-              display: "inline-block",
-              background: "linear-gradient(90deg, #64ffda, #90caf9)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              fontWeight: "bold",
-              fontFamily:
-                '"Calibre","Inter","San Francisco","SF Pro Text",-apple-system,sans-serif',
-              mb: 2,
+              fontWeight: 400,
+              fontSize: { xs: '2.8rem', md: '4.5rem' },
+              fontFamily: '"Calibre","Inter","San Francisco","SF Pro Text",-apple-system,sans-serif',
+              letterSpacing: '-0.03em',
+              lineHeight: 0.95,
+              mb: 1.5,
+              ...headingStyle,
             }}
           >
             Awards & Certifications
           </Typography>
-
-          <Divider
-            component={motion.div}
-            initial="hidden"
-            animate="visible"
-            variants={variants}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            sx={{
-              width: 88,
-              height: 3,
-              mx: "auto",
-              background: "linear-gradient(90deg, #64ffda, #90caf9)",
-              borderRadius: 2,
-              mb: 3,
-            }}
-          />
-
-          <Button
-            variant="contained"
-            onClick={() => setOpen((prev) => !prev)}
-            sx={{
-              background: 'rgba(10, 25, 47, 0.7)',
-              backdropFilter: 'blur(10px)',
-              border: '1px solid rgba(100, 255, 218, 0.4)',
-              color: '#64ffda',
-              fontWeight: 700,
-              px: 4,
-              py: 1.5,
-              fontSize: '1rem',
-              borderRadius: 3,
-              boxShadow: '0 8px 32px rgba(100, 255, 218, 0.2)',
-              transition: 'all 0.3s ease',
-              '&:hover': {
-                background: 'rgba(10, 25, 47, 0.85)',
-                boxShadow: '0 12px 40px rgba(100, 255, 218, 0.35)',
-                border: '1px solid rgba(100, 255, 218, 0.6)',
-                transform: 'translateY(-2px)',
-              },
-            }}
-          >
-            {open ? "Hide Awards" : "See Awards & Certifications"}
-          </Button>
+          <Box sx={{
+            width: 56, height: 4, borderRadius: 2,
+            background: isDark
+              ? 'linear-gradient(90deg, #64ffda, #1976d2)'
+              : 'linear-gradient(90deg, #1976d2, #64ffda)',
+          }} />
         </Box>
 
-        {/* Collapsible content */}
-        <Collapse in={open} timeout={600} unmountOnExit>
-          <Grid container spacing={3} justifyContent="center" sx={{ mt: 1 }}>
-            {awards.map((a, index) => (
-              <Grid key={a.id} item xs={12} sm={6} md={4}>
-                <motion.div
+        {/* Awards grid */}
+        <Grid container spacing={3.5} justifyContent="center">
+          <AnimatePresence mode="popLayout">
+            {displayedAwards.map((a, index) => (
+              <Grid key={a.id} item xs={12} sm={6} md={4} sx={{ display: 'flex' }}>
+                <Box
+                  component={motion.div}
                   initial="hidden"
-                  animate={open ? "visible" : "hidden"}
+                  animate="visible"
+                  exit="hidden"
                   variants={{
-                    hidden: { opacity: 0, y: 30, scale: 0.9 },
+                    hidden: { opacity: 0, y: 20, scale: 0.95 },
                     visible: { opacity: 1, y: 0, scale: 1 }
                   }}
                   transition={{ 
-                    delay: index * 0.1, 
-                    duration: 0.5,
-                    type: "spring",
-                    stiffness: 100
+                    delay: showAll ? (index - 3) * 0.05 : index * 0.08, 
+                    duration: 0.45 
                   }}
-                  whileHover={{ y: -8, scale: 1.02 }}
-                  style={{ height: '100%' }}
+                  style={{ height: '100%', width: '100%' }}
                 >
-                  <Paper 
-                    elevation={0} 
-                    sx={{
-                      ...cardSx,
-                      height: '100%',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    <Stack spacing={1.5} sx={{ height: '100%' }}>
-                      <Box sx={{ position: 'relative', overflow: 'hidden', borderRadius: 2 }}>
-                        <Avatar
-                          variant="rounded"
-                          src={a.photo}
-                          alt={a.title}
-                          sx={{
-                            width: "100%",
-                            height: { xs: 180, sm: 200 },
-                            borderRadius: 2,
-                            border: "2px solid rgba(144,202,249,.3)",
-                            transition: 'transform 0.4s ease',
-                            '&:hover': {
-                              transform: 'scale(1.05)',
-                            },
-                          }}
-                        />
-                        {a.place && (
-                          <Box
+                  <Paper elevation={0} sx={cardSx}>
+                    <Stack spacing={2} sx={{ height: '100%', justifyContent: 'space-between' }}>
+                      <Box>
+                        {/* Photo Box */}
+                        <Box sx={{ position: 'relative', overflow: 'hidden', borderRadius: '12px', mb: 1.5 }}>
+                          <Avatar
+                            variant="rounded"
+                            src={a.photo}
+                            alt={a.title}
                             sx={{
-                              position: 'absolute',
-                              top: 8,
-                              right: 8,
-                              fontSize: '2rem',
-                              filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))',
+                              width: "100%",
+                              height: 125,
+                              borderRadius: '12px',
+                              border: isDark ? "1px solid rgba(100,255,218,.1)" : "1px solid rgba(0,0,0,.05)",
+                              transition: 'transform 0.5s ease',
+                              '&:hover': {
+                                transform: 'scale(1.04)',
+                              },
+                            }}
+                          />
+                          {a.place && (
+                            <Box
+                              sx={{
+                                position: 'absolute',
+                                top: 6,
+                                right: 6,
+                                fontSize: '1.25rem',
+                                filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))',
+                              }}
+                            >
+                               {a.place}
+                            </Box>
+                          )}
+                        </Box>
+                        
+                        {/* Title block */}
+                        <Stack direction="row" spacing={0.75} alignItems="flex-start" sx={{ mb: 0.75 }}>
+                          <EmojiEventsIcon sx={{ color: accent, mt: 0.2, fontSize: '1.1rem' }} />
+                          <Typography
+                            variant="subtitle1"
+                            sx={{ 
+                              fontWeight: 600, 
+                              color: isDark ? '#ffffff' : '#0f172a',
+                              fontSize: '0.9rem',
+                              lineHeight: 1.3,
                             }}
                           >
-                            {a.place}
-                          </Box>
-                        )}
-                      </Box>
-                      <Stack direction="row" spacing={1} alignItems="flex-start">
-                        <EmojiEventsIcon sx={{ color: "#64ffda", mt: 0.5 }} />
-                        <Typography
-                          variant="subtitle1"
+                            {a.title}
+                          </Typography>
+                        </Stack>
+
+                        <Typography 
                           sx={{ 
-                            fontWeight: 700, 
-                            color: "#e6f1ff",
-                            fontSize: { xs: '0.95rem', sm: '1rem' },
-                            lineHeight: 1.3,
+                            color: isDark ? '#8892b0' : '#475569',
+                            fontSize: '0.8rem',
+                            fontWeight: 500,
+                            mb: 0.5,
+                            pl: 3,
                           }}
                         >
-                          {a.title}
+                          {a.org}
                         </Typography>
-                      </Stack>
-                      <Typography 
-                        sx={{ 
-                          opacity: 0.9,
-                          fontSize: { xs: '0.85rem', sm: '0.9rem' },
-                          fontWeight: 500,
-                        }}
-                      >
-                        {a.org}
-                      </Typography>
-                      <Typography 
-                        sx={{ 
-                          opacity: 0.7,
-                          fontSize: { xs: '0.8rem', sm: '0.85rem' },
-                        }}
-                      >
-                        {a.year}
-                      </Typography>
-                      <Box sx={{ mt: 'auto' }}>
+                      </Box>
+                      
+                      {/* Footer block (Year + Category) */}
+                      <Box sx={{ pl: 3 }}>
+                        <Typography 
+                          sx={{ 
+                            color: isDark ? '#4a5568' : '#94a3b8',
+                            fontSize: '0.78rem',
+                            mb: 1,
+                          }}
+                        >
+                          {a.year}
+                        </Typography>
                         <Chip
-                          label={`${a.category}${a.place && !a.place.includes('🏆') ? ` • ${a.place}` : ""}`}
+                          label={a.category}
                           size="small"
                           sx={{
-                            bgcolor: "rgba(100,255,218,.12)",
-                            color: "#a7ffeb",
-                            border: "1px solid rgba(100,255,218,.35)",
-                            alignSelf: "flex-start",
+                            backgroundColor: isDark ? 'rgba(100,255,218,.05)' : 'rgba(25,118,210,.05)',
+                            color: accent,
+                            border: `1px solid ${isDark ? 'rgba(100,255,218,.15)' : 'rgba(25,118,210,.15)'}`,
                             fontWeight: 600,
-                            fontSize: { xs: '0.7rem', sm: '0.75rem' },
-                            '&:hover': {
-                              bgcolor: "rgba(100,255,218,.2)",
-                              borderColor: "rgba(100,255,218,.5)",
-                            },
-                            transition: 'all 0.3s ease',
+                            fontSize: '0.68rem',
                           }}
                         />
                       </Box>
                     </Stack>
                   </Paper>
-                </motion.div>
+                </Box>
               </Grid>
             ))}
-          </Grid>
-        </Collapse>
+          </AnimatePresence>
+        </Grid>
+
+        {/* See More Toggle Button */}
+        <Box sx={{ textAlign: "center", mt: 6 }}>
+          <Button
+            variant="contained"
+            onClick={() => setShowAll((prev) => !prev)}
+            sx={{
+              background: isDark ? 'rgba(10, 25, 47, 0.7)' : 'rgba(255, 255, 255, 0.45)',
+              backdropFilter: 'blur(10px)',
+              border: `1px solid ${accent}`,
+              color: accent,
+              fontWeight: 700,
+              px: 5,
+              py: 1.6,
+              fontSize: '0.95rem',
+              borderRadius: 3,
+              boxShadow: isDark ? '0 8px 32px rgba(0, 0, 0, 0.3)' : '0 8px 32px rgba(0, 0, 0, 0.04)',
+              transition: 'all 0.3s ease',
+              textTransform: 'none',
+              '&:hover': {
+                background: isDark ? 'rgba(10, 25, 47, 0.85)' : 'rgba(255, 255, 255, 0.65)',
+                boxShadow: isDark
+                  ? `0 12px 40px ${accent}2A`
+                  : `0 12px 40px ${accent}1A`,
+                borderColor: accent,
+                transform: 'translateY(-2px)',
+              },
+            }}
+          >
+            {showAll ? "Show Less" : `See All Awards & Certifications (${awards.length})`}
+          </Button>
+        </Box>
       </Container>
     </Box>
   );

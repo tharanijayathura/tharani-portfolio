@@ -4,26 +4,71 @@ import { useInView } from 'react-intersection-observer';
 import {
   Box,
   Typography,
-  Avatar,
-  Paper,
-  Button,
-  Divider,
   Container,
-  Chip,
   Stack,
+  useTheme,
+  Chip
 } from '@mui/material';
-import { School, Work, Code, SportsCricket } from '@mui/icons-material';
+import { School, Code, Security } from '@mui/icons-material';
 
 const About = () => {
-  const [ref, inView] = useInView({ threshold: 0.2, triggerOnce: true });
-
-  const skills = [
-    "JavaScript", "React", "Node.js", "Python", "Java", "MongoDB", "Laravel", "PHP"
-  ];
+  const theme = useTheme();
+  const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
+  const isDark = theme.palette.mode === 'dark';
 
   const fadeUp = {
-    hidden: { opacity: 0, y: 24 },
+    hidden: { opacity: 0, y: 30 },
     show: { opacity: 1, y: 0 },
+  };
+
+  const skills = [
+    "JavaScript", "React", "Node.js", "Python", "Java", "TypeScript",
+    "MySQL", "MongoDB", "Laravel", "Spring Boot", "Cybersecurity",
+    "Network Security", "Git", "Figma"
+  ];
+
+  const bulletItems = [
+    {
+      icon: <School sx={{ fontSize: '1.1rem' }} />,
+      title: "BSc (Hons) in IT & Management",
+      desc: "Undergraduate at the University of Moratuwa (2023 – Present), specializing in technology integration and enterprise operations."
+    },
+    {
+      icon: <Security sx={{ fontSize: '1.1rem' }} />,
+      title: "Cyber Security Intern",
+      desc: "Currently working in security analysis, vulnerability assessments, penetration testing, and secure code defense strategies."
+    },
+    {
+      icon: <Code sx={{ fontSize: '1.1rem' }} />,
+      title: "Full-Stack Development",
+      desc: "Proficient in building secure REST APIs and interfaces using MERN Stack, React Native, Laravel, and Spring Boot."
+    },
+  ];
+
+  // Shared glass card styles
+  const glassCard = {
+    background: isDark
+      ? 'rgba(17, 34, 64, 0.4)'
+      : 'rgba(255, 255, 255, 0.45)',
+    backdropFilter: 'blur(14px)',
+    WebkitBackdropFilter: 'blur(14px)',
+    border: isDark
+      ? '1px solid rgba(100, 255, 218, 0.12)'
+      : '1px solid rgba(255, 255, 255, 0.5)',
+    borderRadius: '20px',
+    boxShadow: isDark
+      ? '0 12px 40px rgba(0, 0, 0, 0.35)'
+      : '0 12px 40px rgba(0, 0, 0, 0.06)',
+  };
+
+  const accentColor = isDark ? '#64ffda' : '#1976d2';
+
+  // Matches the Hero "Hello" text theme: gradient in dark, solid black in light
+  const headingTheme = {
+    background: isDark ? 'linear-gradient(90deg, #64ffda, #3b82f6)' : 'none',
+    WebkitBackgroundClip: isDark ? 'text' : 'initial',
+    WebkitTextFillColor: isDark ? 'transparent' : 'initial',
+    color: isDark ? 'transparent' : '#000000',
   };
 
   return (
@@ -32,235 +77,288 @@ const About = () => {
       ref={ref}
       sx={{
         position: 'relative',
-        py: { xs: 8, md: 12 },
-        background: 'linear-gradient(180deg, #0a192f 0%, #091829 100%)',
-        color: '#e1eaff',
+        py: { xs: 8, md: 14 },
+        background: isDark
+          ? 'linear-gradient(180deg, #0a192f 0%, #091829 100%)'
+          : 'linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%)',
+        color: isDark ? '#e1eaff' : '#0f172a',
         overflow: 'hidden',
+        transition: 'background 0.4s ease',
       }}
     >
-      {/* soft background orbs */}
+      {/* Background Watermark Image */}
+      <Box
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          backgroundImage: 'url(/images/old_news_bg.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          opacity: isDark ? 0.25 : 0.15,
+          pointerEvents: 'none',
+          zIndex: 0,
+        }}
+      />
+
+      {/* Decorative gradient orbs */}
       <Box sx={{
-        position: 'absolute', inset: -200, pointerEvents: 'none',
-        background: 'radial-gradient(600px circle at 15% 20%, rgba(100,255,218,.08), transparent 60%), radial-gradient(700px circle at 85% 80%, rgba(144,202,249,.08), transparent 60%)'
+        position: 'absolute',
+        top: '-15%', left: '-5%',
+        width: '500px', height: '500px',
+        borderRadius: '50%',
+        background: isDark
+          ? 'radial-gradient(circle, rgba(100,255,218,0.06), transparent 70%)'
+          : 'radial-gradient(circle, rgba(25,118,210,0.04), transparent 70%)',
+        pointerEvents: 'none',
+        zIndex: 0,
+      }} />
+      <Box sx={{
+        position: 'absolute',
+        bottom: '-10%', right: '-8%',
+        width: '600px', height: '600px',
+        borderRadius: '50%',
+        background: isDark
+          ? 'radial-gradient(circle, rgba(33,150,243,0.05), transparent 70%)'
+          : 'radial-gradient(circle, rgba(100,255,218,0.03), transparent 70%)',
+        pointerEvents: 'none',
+        zIndex: 0,
       }} />
 
-      <Container maxWidth="lg" sx={{ position: 'relative' }}>
-        {/* Title */}
-        <Box sx={{ textAlign: 'center', mb: { xs: 6, md: 8 } }}>
+      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
+
+        {/* Section Title */}
+        <Box
+          component={motion.div}
+          variants={fadeUp}
+          initial="hidden"
+          animate={inView ? 'show' : 'hidden'}
+          transition={{ duration: 0.5 }}
+          sx={{ mb: { xs: 5, md: 8 } }}
+        >
           <Typography
             variant="h2"
-            component={motion.h2}
-            initial="hidden"
-            animate="visible"
-            variants={{ hidden: { opacity: 0, y: 50 }, visible: { opacity: 1, y: 0 } }}
-            transition={{ duration: 0.6 }}
             sx={{
-              display: "inline-block",
-              background: "linear-gradient(90deg, #64ffda, #90caf9)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              fontWeight: "bold",
-              fontFamily:
-                '"Calibre","Inter","San Francisco","SF Pro Text",-apple-system,sans-serif',
-              mb: 2
+              fontWeight: 400,
+              fontSize: { xs: '3rem', md: '4.5rem' },
+              fontFamily: '"Calibre", "Inter", "San Francisco", "SF Pro Text", -apple-system, sans-serif',
+              letterSpacing: '-0.03em',
+              lineHeight: 0.95,
+              mb: 1.5,
+              ...headingTheme,
             }}
           >
             About Me
           </Typography>
-          <Divider
-            sx={{
-              width: 90,
-              height: 3,
-              mx: 'auto',
-              background: 'linear-gradient(90deg, #64ffda, #1976d2)',
-              borderRadius: 2,
-            }}
-          />
+          <Box sx={{
+            width: 60,
+            height: 4,
+            borderRadius: 2,
+            background: isDark
+              ? 'linear-gradient(90deg, #64ffda, #1976d2)'
+              : 'linear-gradient(90deg, #1976d2, #64ffda)',
+          }} />
         </Box>
 
-        {/* 2-column layout: image left | card right */}
-        <Box
-          sx={{
-            display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '5fr 7fr' },
-            gap: { xs: 3, sm: 4, md: 6 },
-            alignItems: 'center',
-          }}
-        >
-          {/* Image block (LEFT on desktop, SECOND on mobile) */}
-          <Box sx={{ display: 'flex', justifyContent: 'center', order: { xs: 2, md: 1 } }}>
-            <motion.div
+        {/* Two-row layout */}
+        <Stack spacing={{ xs: 4, md: 5 }}>
+
+          {/* ===== TOP ROW: Bio glass card + Stats glass card ===== */}
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', md: 'row' },
+              gap: { xs: 3, md: 4 },
+            }}
+          >
+            {/* Bio Glass Card */}
+            <Box
+              component={motion.div}
               variants={fadeUp}
               initial="hidden"
               animate={inView ? 'show' : 'hidden'}
-              transition={{ delay: 0.1, duration: 0.5 }}
-              style={{ position: 'relative' }}
+              transition={{ delay: 0.1, duration: 0.6 }}
+              sx={{
+                flex: { md: 3 },
+                ...glassCard,
+                p: { xs: 3, md: 5 },
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+              }}
             >
-              {/* glow ring */}
-              <Box
+              <Typography
+                variant="body1"
                 sx={{
-                  position: 'absolute',
-                  inset: -18,
-                  borderRadius: '9999px',
-                  background:
-                    'conic-gradient(from 180deg at 50% 50%, rgba(100,255,218,.25), rgba(25,118,210,.25), rgba(100,255,218,.25))',
-                  filter: 'blur(10px)',
-                  opacity: 0.8,
+                  color: isDark ? '#ccd6f6' : '#334155',
+                  lineHeight: 1.85,
+                  fontSize: { xs: '1rem', md: '1.1rem' },
+                  fontWeight: 400,
                 }}
-              />
-              <Avatar
-                alt="Tharani Jayathura"
-                src="/images/mypho.jpeg"
-                sx={{
-                  width: { xs: 220, md: 280 },
-                  height: { xs: 220, md: 280 },
-                  border: '3px solid rgba(100,255,218,.4)',
-                  boxShadow: '0 20px 50px rgba(0,0,0,.35)',
-                  position: 'relative',
-                }}
-              />
-            </motion.div>
+              >
+                I am an <strong style={{ color: accentColor }}>IT &amp; Management undergraduate</strong> at the University of Moratuwa, currently working as a <strong style={{ color: accentColor }}>Cyber Security Intern</strong>. I am passionate about building robust, high-performance full-stack applications while incorporating cybersecurity principles into every layer of development. My technical toolkit spans the MERN stack, Laravel, Spring Boot, and React Native — and I bring a security-first mindset to everything I build.
+              </Typography>
+            </Box>
+
+            {/* Stats Glass Card */}
+            <Box
+              component={motion.div}
+              variants={fadeUp}
+              initial="hidden"
+              animate={inView ? 'show' : 'hidden'}
+              transition={{ delay: 0.2, duration: 0.6 }}
+              sx={{
+                flex: { md: 2 },
+                ...glassCard,
+                p: { xs: 3, md: 5 },
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                gap: 4,
+              }}
+            >
+              {/* Stat 1 */}
+              <Box>
+                <Box sx={{
+                  width: 44, height: 44, borderRadius: '50%',
+                  background: isDark ? 'rgba(100, 255, 218, 0.08)' : 'rgba(25, 118, 210, 0.06)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: accentColor, mb: 2,
+                }}>
+                  <Security />
+                </Box>
+                <Typography variant="h3" sx={{
+                  fontWeight: 800, fontSize: '2.8rem',
+                  mb: 0.5, lineHeight: 1,
+                  ...headingTheme,
+                }}>
+                  100%
+                </Typography>
+                <Typography variant="body2" sx={{
+                  color: isDark ? '#8892b0' : '#64748b', lineHeight: 1.6,
+                }}>
+                  Commitment to secure-by-design coding and proactive threat mitigation.
+                </Typography>
+              </Box>
+
+              {/* Stat 2 */}
+              <Box>
+                <Typography variant="h3" sx={{
+                  fontWeight: 800, fontSize: '2.8rem',
+                  mb: 0.5, lineHeight: 1,
+                  ...headingTheme,
+                }}>
+                  14+
+                </Typography>
+                <Typography variant="body2" sx={{
+                  color: isDark ? '#8892b0' : '#64748b', lineHeight: 1.6,
+                }}>
+                  Technologies and frameworks mastered across front-end, back-end, and security.
+                </Typography>
+              </Box>
+            </Box>
           </Box>
 
-          {/* Text card (RIGHT on desktop, FIRST on mobile) */}
-          <motion.div
+          {/* ===== BOTTOM ROW: 3 Bullet Glass Cards + Skills Chip Grid ===== */}
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', md: 'row' },
+              gap: { xs: 3, md: 4 },
+            }}
+          >
+            {/* 3 Bullet Cards */}
+            {bulletItems.map((item, i) => (
+              <Box
+                key={i}
+                component={motion.div}
+                variants={fadeUp}
+                initial="hidden"
+                animate={inView ? 'show' : 'hidden'}
+                transition={{ delay: 0.25 + i * 0.1, duration: 0.6 }}
+                sx={{
+                  flex: 1,
+                  ...glassCard,
+                  p: { xs: 2.5, md: 3.5 },
+                  transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+                  '&:hover': {
+                    transform: 'translateY(-4px)',
+                    boxShadow: isDark
+                      ? '0 18px 50px rgba(0, 0, 0, 0.45)'
+                      : '0 18px 50px rgba(0, 0, 0, 0.08)',
+                  }
+                }}
+              >
+                <Box sx={{
+                  width: 40, height: 40, borderRadius: '12px',
+                  background: isDark ? 'rgba(100, 255, 218, 0.08)' : 'rgba(25, 118, 210, 0.06)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: accentColor, mb: 2.5,
+                }}>
+                  {item.icon}
+                </Box>
+                <Typography variant="subtitle1" sx={{
+                  fontWeight: 700, fontSize: '1rem', mb: 1,
+                  ...headingTheme,
+                }}>
+                  {item.title}
+                </Typography>
+                <Typography variant="body2" sx={{
+                  color: isDark ? '#8892b0' : '#64748b',
+                  lineHeight: 1.6, fontSize: '0.88rem',
+                }}>
+                  {item.desc}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+
+          {/* ===== SKILLS CHIP GRID (Glass strip) ===== */}
+          <Box
+            component={motion.div}
             variants={fadeUp}
             initial="hidden"
             animate={inView ? 'show' : 'hidden'}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            style={{ width: '100%', order: 1 }}
+            transition={{ delay: 0.55, duration: 0.6 }}
+            sx={{
+              ...glassCard,
+              p: { xs: 3, md: 4 },
+              display: 'flex',
+              flexDirection: { xs: 'column', sm: 'row' },
+              alignItems: { sm: 'center' },
+              gap: { xs: 2, sm: 3 },
+            }}
           >
-            <Paper
-              elevation={0}
-              sx={{
-                p: { xs: 2.5, sm: 3, md: 4 },
-                backgroundColor: 'rgba(12, 28, 48, 0.88)',
-                border: '1px solid rgba(100, 255, 218, 0.15)',
-                borderRadius: 3,
-                position: 'relative',
-                overflow: 'hidden',
-              }}
-            >
-              {/* left accent bar */}
-              <Box sx={{
-                position: 'absolute',
-                top: 0, left: 0, bottom: 0, width: 6,
-                background: 'linear-gradient(#64ffda, #1976d2)'
-              }} />
-
-              <Typography variant="h4" sx={{ color: '#64ffda', fontWeight: 800, mb: 1 }}>
-                I'm Tharani Jayathura
-              </Typography>
-              <Typography variant="body1" sx={{ color: '#cfd8dc', lineHeight: 1.75, mb: 3, maxWidth: 720 }}>
-                I’m an IT undergraduate at the University of Moratuwa who enjoys building modern web applications with a strong focus on usability and performance.
-                 My work combines clean, structured code with human-centered design to create smooth and meaningful user experiences.
-
-                 I’m constantly learning new technologies, improving my problem-solving skills, and exploring better ways to turn ideas into impactful digital solutions.
-                
-              </Typography>
-
-              {/* two mini columns */}
-              <Box
-                sx={{
-                  display: 'grid',
-                  gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
-                  gap: 2.5,
-                  mb: 3,
-                }}
-              >
-                <Stack spacing={0.5}>
-                  <Stack direction="row" spacing={1} alignItems="center">
-                    <School sx={{ color: '#64ffda' }} />
-                    <Typography fontWeight={700} color="#90caf9">Education</Typography>
-                  </Stack>
-                  <Typography variant="body2" color="#cfd8dc" sx={{ pl: 4 }}>
-                    BSc in IT & Management <br /> University of Moratuwa
-                  </Typography>
-                </Stack>
-
-                <Stack spacing={0.5}>
-                  <Stack direction="row" spacing={1} alignItems="center">
-                    <Work sx={{ color: '#64ffda' }} />
-                    <Typography fontWeight={700} color="#90caf9">Experience</Typography>
-                  </Stack>
-                  <Typography variant="body2" color="#cfd8dc" sx={{ pl: 4 }}>
-                    Full‑Stack Developer <br /> MERN & Laravel
-                  </Typography>
-                </Stack>
-              </Box>
-
-              {/* skills chips */}
-              <Stack spacing={1.2} sx={{ mb: 3 }}>
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <Code sx={{ color: '#64ffda' }} />
-                  <Typography fontWeight={700} color="#90caf9">Technical Skills</Typography>
-                </Stack>
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.1, pl: 4 }}>
-                  {skills.map((s) => (
-                    <Chip
-                      key={s}
-                      label={s}
-                      sx={{
-                        backgroundColor: 'rgba(100,255,218,.10)',
-                        color: '#64ffda',
-                        border: '1px solid rgba(100,255,218,.25)',
-                        fontWeight: 600,
-                      }}
-                    />
-                  ))}
-                </Box>
-              </Stack>
-
-              {/* interests */}
-              <Stack spacing={1.2} sx={{ mb: 3 }}>
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <SportsCricket sx={{ color: '#64ffda' }} />
-                  <Typography fontWeight={700} color="#90caf9">Interests</Typography>
-                </Stack>
-                <Typography variant="body2" color="#cfd8dc" sx={{ pl: 4 }}>
-                  Technology • Cricket • Badminton • UI/UX • Problem Solving
-                </Typography>
-              </Stack>
-
-              {/* actions */}
-              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} flexWrap="wrap" sx={{ width: { xs: '100%', sm: 'auto' } }}>
-                <Button
-                  href="#contact"
-                  variant="contained"
+            <Typography variant="subtitle2" sx={{
+              fontWeight: 700, color: accentColor,
+              letterSpacing: '0.06em', textTransform: 'uppercase',
+              fontSize: '0.78rem', whiteSpace: 'nowrap', flexShrink: 0,
+            }}>
+              Technical Toolkit
+            </Typography>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+              {skills.map((s) => (
+                <Chip
+                  key={s}
+                  label={s}
+                  size="small"
                   sx={{
-                    background: 'linear-gradient(90deg, #1976d2, #64ffda)',
-                    color: '#0a192f',
-                    fontWeight: 800,
-                    px: { xs: 2.5, sm: 3.5 },
-                    py: { xs: 1.25, sm: 1.15 },
-                    width: { xs: '100%', sm: 'auto' },
+                    backgroundColor: isDark ? 'rgba(100, 255, 218, 0.04)' : 'rgba(25, 118, 210, 0.04)',
+                    color: isDark ? '#64ffda' : '#1976d2',
+                    border: isDark ? '1px solid rgba(100, 255, 218, 0.12)' : '1px solid rgba(25, 118, 210, 0.12)',
+                    fontWeight: 600,
+                    fontSize: '0.75rem',
+                    transition: 'all 0.2s ease',
                     '&:hover': {
-                      background: 'linear-gradient(90deg, #1565c0, #52d7c7)',
-                      boxShadow: '0 0 14px rgba(100,255,218,.35)',
-                    },
+                      backgroundColor: isDark ? 'rgba(100, 255, 218, 0.12)' : 'rgba(25, 118, 210, 0.12)',
+                      transform: 'scale(1.04)',
+                    }
                   }}
-                >
-                  Contact Me
-                </Button>
-                <Button
-                  href="#projects"
-                  variant="outlined"
-                  sx={{
-                    color: '#64ffda',
-                    borderColor: '#64ffda',
-                    fontWeight: 700,
-                    px: { xs: 2.5, sm: 3.5 },
-                    py: { xs: 1.25, sm: 1.15 },
-                    width: { xs: '100%', sm: 'auto' },
-                    '&:hover': { backgroundColor: 'rgba(100,255,218,.10)' },
-                  }}
-                >
-                  View Projects
-                </Button>
-              </Stack>
-            </Paper>
-          </motion.div>
-        </Box>
+                />
+              ))}
+            </Box>
+          </Box>
+
+        </Stack>
       </Container>
     </Box>
   );
