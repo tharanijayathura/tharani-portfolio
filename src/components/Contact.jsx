@@ -437,37 +437,31 @@ const Contact = () => {
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 1.2, type: 'spring', stiffness: 260, damping: 20 }}
-        whileHover={{ scale: 1.08, boxShadow: '0 8px 25px rgba(37, 211, 102, 0.35)' }}
+        whileHover={{ scale: 1.08, boxShadow: '0 8px 25px rgba(37, 211, 102, 0.45)' }}
         whileTap={{ scale: 0.95 }}
         sx={{
           position: 'fixed',
           bottom: { xs: 20, md: 30 },
           right: { xs: 20, md: 30 },
-          width: { xs: 48, sm: 54 },
-          height: { xs: 48, sm: 54 },
+          width: { xs: 50, sm: 60 },
+          height: { xs: 50, sm: 60 },
           borderRadius: '50%',
-          backgroundColor: isDark ? 'rgba(10, 25, 47, 0.85)' : 'rgba(255, 255, 255, 0.9)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          border: '1.5px solid rgba(37, 211, 102, 0.4)',
-          color: '#25D366',
+          backgroundColor: '#25D366',
+          color: '#ffffff',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          boxShadow: isDark
-            ? '0 10px 30px rgba(0, 0, 0, 0.4)'
-            : '0 10px 30px rgba(0, 0, 0, 0.08)',
+          boxShadow: '0 4px 14px rgba(37, 211, 102, 0.4)',
           zIndex: 9999,
           cursor: 'pointer',
           transition: 'all 0.3s ease',
           '&:hover': {
-            backgroundColor: isDark ? 'rgba(10, 25, 47, 0.95)' : '#ffffff',
-            borderColor: '#25D366',
+            backgroundColor: '#1DA851',
           }
         }}
         aria-label="Chat on WhatsApp"
       >
-        <WhatsApp sx={{ fontSize: { xs: '1.4rem', sm: '1.65rem' }, color: '#25D366' }} />
+        <WhatsApp sx={{ fontSize: { xs: '1.6rem', sm: '2rem' }, color: '#ffffff' }} />
       </Box>
     </Box>
   );

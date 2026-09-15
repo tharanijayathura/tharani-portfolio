@@ -5,6 +5,7 @@ import { Security, School } from '@mui/icons-material';
 const Hero = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const isDark = theme.palette.mode === 'dark';
 
   return (
     <Box
@@ -274,6 +275,19 @@ const Hero = () => {
           mt: { xs: 4, md: 0 },
           pointerEvents: 'none',
           display: 'block',
+        }}
+      />
+
+      {/* Dark overlay covering the ENTIRE hero section (including image) in dark mode */}
+      <Box
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          backgroundColor: 'rgba(0, 0, 0, 0.35)', // Just a dark layer, not fully dark
+          zIndex: 10,
+          opacity: isDark ? 1 : 0,
+          pointerEvents: 'none',
+          transition: 'opacity 0.4s ease-in-out',
         }}
       />
     </Box>
