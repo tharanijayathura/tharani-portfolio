@@ -15,16 +15,33 @@ const Hero = () => {
       sx={{
         position: 'relative',
         width: '100%',
-        minHeight: { xs: 'auto', md: '100vh' },
+        minHeight: { xs: '100svh', md: '100vh' },
         backgroundColor: '#181A1E',
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        pt: { xs: 11, sm: 13, md: 12 },
-        pb: { xs: 5, sm: 6, md: 5 },
+        pt: { xs: 9.5, sm: 11, md: 12 },
+        pb: { xs: 4, sm: 5, md: 5 },
       }}
     >
+      {/* Mobile Subtle Top Studio Radial Backdrop */}
+      <Box
+        aria-hidden="true"
+        sx={{
+          display: { xs: 'block', md: 'none' },
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '440px',
+          background:
+            'radial-gradient(ellipse 85% 65% at 50% 32%, rgba(42, 46, 56, 0.85) 0%, rgba(24, 26, 30, 0) 75%)',
+          zIndex: 0,
+          pointerEvents: 'none',
+        }}
+      />
+
       {/* 50/50 Split Matte Background — Right Slate-Charcoal Half (Desktop & Tablet Landscape) */}
       <Box
         aria-hidden="true"
@@ -42,20 +59,21 @@ const Hero = () => {
         }}
       />
 
-      {/* Giant Left-Aligned "Software Engineer" Typography behind the Portrait */}
+      {/* Giant "Software Engineer" Typography behind the Portrait (Centered on Mobile, Left-Aligned on Desktop) */}
       <Box
         aria-hidden="true"
         sx={{
           position: 'absolute',
-          top: { xs: '84px', sm: '96px', md: '14%' },
-          left: { xs: '14px', sm: '28px', md: '28px', lg: '48px' },
+          top: { xs: '88px', sm: '100px', md: '14%' },
+          left: { xs: 0, md: '28px', lg: '48px' },
+          right: { xs: 0, md: 'auto' },
           zIndex: 1,
           pointerEvents: 'none',
           userSelect: 'none',
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'flex-start',
-          textAlign: 'left',
+          alignItems: { xs: 'center', md: 'flex-start' },
+          textAlign: { xs: 'center', md: 'left' },
         }}
       >
         <Box
@@ -66,18 +84,18 @@ const Hero = () => {
           sx={{
             display: 'flex',
             flexDirection: 'column',
-            alignItems: 'flex-start',
-            textAlign: 'left',
+            alignItems: { xs: 'center', md: 'flex-start' },
+            textAlign: { xs: 'center', md: 'left' },
           }}
         >
           <Typography
             sx={{
               fontFamily: heroFont,
               fontWeight: 900,
-              fontSize: { xs: '3.2rem', sm: '5rem', md: '6.2rem', lg: '8.2rem' },
-              lineHeight: 0.9,
+              fontSize: { xs: '3.9rem', sm: '5.4rem', md: '6.2rem', lg: '8.2rem' },
+              lineHeight: 0.88,
               letterSpacing: '-0.045em',
-              color: 'rgba(255, 255, 255, 0.055)',
+              color: { xs: 'rgba(255, 255, 255, 0.065)', md: 'rgba(255, 255, 255, 0.055)' },
               whiteSpace: 'nowrap',
             }}
           >
@@ -87,10 +105,10 @@ const Hero = () => {
             sx={{
               fontFamily: heroFont,
               fontWeight: 900,
-              fontSize: { xs: '3.2rem', sm: '5rem', md: '6.2rem', lg: '8.2rem' },
-              lineHeight: 0.9,
+              fontSize: { xs: '3.9rem', sm: '5.4rem', md: '6.2rem', lg: '8.2rem' },
+              lineHeight: 0.88,
               letterSpacing: '-0.045em',
-              color: 'rgba(255, 255, 255, 0.055)',
+              color: { xs: 'rgba(255, 255, 255, 0.065)', md: 'rgba(255, 255, 255, 0.055)' },
               whiteSpace: 'nowrap',
             }}
           >
@@ -105,7 +123,7 @@ const Hero = () => {
         sx={{
           maxWidth: '1400px',
           mx: 'auto',
-          px: { xs: 2, sm: 3.5, md: 4.5, lg: 6 },
+          px: { xs: 2.2, sm: 3.5, md: 4.5, lg: 6 },
           position: 'relative',
           zIndex: 2,
           flex: 1,
@@ -123,24 +141,23 @@ const Hero = () => {
               lg: '0.92fr 1.18fr',
             },
             alignItems: 'center',
-            gap: { xs: 3, sm: 4, md: 4, lg: 8 },
+            gap: { xs: 0, sm: 1.5, md: 4, lg: 8 },
             minHeight: { md: '72vh' },
             position: 'relative',
           }}
         >
-          {/* LEFT COLUMN (Top on Mobile/Tablet): Portrait */}
+          {/* LEFT COLUMN (Top Editorial Cover Stage on Mobile): Portrait */}
           <Box
             sx={{
               position: 'relative',
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'flex-end',
-              height: { xs: '290px', sm: '370px', md: '510px', lg: '610px' },
+              height: { xs: '275px', sm: '340px', md: '510px', lg: '610px' },
               order: 1,
               zIndex: 2,
             }}
           >
-            {/* Tightly-coupled wrapper so frame is always dead-center behind the portrait */}
             <Box
               sx={{
                 position: 'relative',
@@ -171,13 +188,13 @@ const Hero = () => {
                 aria-hidden="true"
                 sx={{
                   position: 'absolute',
-                  top: '20%',
+                  top: '18%',
                   left: '50%',
                   transform: 'translateX(-50%)',
-                  width: { xs: '240px', md: '340px' },
+                  width: { xs: '230px', md: '340px' },
                   height: { xs: '200px', md: '260px' },
                   borderRadius: '50%',
-                  background: 'radial-gradient(circle, rgba(242, 100, 48, 0.14) 0%, rgba(242, 100, 48, 0.03) 50%, transparent 72%)',
+                  background: 'radial-gradient(circle, rgba(242, 100, 48, 0.18) 0%, rgba(242, 100, 48, 0.04) 50%, transparent 72%)',
                   filter: 'blur(26px)',
                   zIndex: 1,
                   pointerEvents: 'none',
@@ -195,27 +212,35 @@ const Hero = () => {
                 sx={{
                   position: 'relative',
                   zIndex: 2,
-                  maxHeight: { xs: '285px', sm: '365px', md: '490px', lg: '585px' },
+                  maxHeight: { xs: '275px', sm: '340px', md: '490px', lg: '585px' },
                   width: 'auto',
                   objectFit: 'contain',
                   filter: 'brightness(0.76) contrast(1.12) saturate(0.82) drop-shadow(0 28px 45px rgba(0, 0, 0, 0.72))',
                   userSelect: 'none',
                   pointerEvents: 'none',
-                  WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                  maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                  WebkitMaskImage: {
+                    xs: 'linear-gradient(to bottom, black 72%, transparent 100%)',
+                    md: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                  },
+                  maskImage: {
+                    xs: 'linear-gradient(to bottom, black 72%, transparent 100%)',
+                    md: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                  },
                 }}
               />
             </Box>
           </Box>
 
-          {/* RIGHT COLUMN: Display Name, Bio Slab & Craft / CV Block */}
+          {/* RIGHT COLUMN (Overlaps softly into portrait fade on Mobile): Name, Bio & Internship */}
           <Box
             sx={{
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
-              alignItems: 'flex-start',
-              py: { xs: 1, md: 3, lg: 4 },
+              alignItems: { xs: 'center', md: 'flex-start' },
+              textAlign: { xs: 'center', md: 'left' },
+              mt: { xs: -3.5, sm: -2, md: 0 },
+              py: { xs: 0, md: 3, lg: 4 },
               pl: { md: 1, lg: 4 },
               order: 2,
               zIndex: 3,
@@ -229,16 +254,16 @@ const Hero = () => {
                 width: '100%',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'space-between',
-                mb: 2,
+                justifyContent: { xs: 'center', md: 'space-between' },
+                mb: { xs: 1.2, md: 2 },
               }}
             >
               <Stack direction="row" alignItems="center" spacing={1.2}>
-                <Box sx={{ width: 24, height: 2, backgroundColor: '#F26430' }} />
+                <Box sx={{ width: { xs: 18, md: 24 }, height: 2, backgroundColor: '#F26430' }} />
                 <Typography
                   sx={{
                     fontFamily: heroFont,
-                    fontSize: '0.74rem',
+                    fontSize: { xs: '0.68rem', md: '0.74rem' },
                     fontWeight: 700,
                     letterSpacing: '0.22em',
                     textTransform: 'uppercase',
@@ -247,6 +272,7 @@ const Hero = () => {
                 >
                   Software Engineer
                 </Typography>
+                <Box sx={{ display: { xs: 'block', md: 'none' }, width: 18, height: 2, backgroundColor: '#F26430' }} />
               </Stack>
 
               <Box
@@ -277,14 +303,14 @@ const Hero = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: 'easeOut' }}
-              sx={{ mb: { xs: 3, md: 4.5 } }}
+              sx={{ mb: { xs: 1.5, md: 4.5 } }}
             >
               <Typography
                 component="h1"
                 sx={{
                   fontFamily: heroFont,
                   fontWeight: 800,
-                  fontSize: 'clamp(1.85rem, 4.2vw, 3.7rem)',
+                  fontSize: 'clamp(1.95rem, 4.2vw, 3.7rem)',
                   lineHeight: 1.05,
                   letterSpacing: '-0.035em',
                   color: '#F5EFE6',
@@ -295,13 +321,88 @@ const Hero = () => {
               </Typography>
             </Box>
 
-            {/* Editorial Info Slabs Grid */}
+            {/* Mobile-Only Concise Lead & Immediate Side-by-Side CTAs (Above the Fold!) */}
+            <Box
+              component={motion.div}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.1 }}
+              sx={{
+                display: { xs: 'flex', md: 'none' },
+                flexDirection: 'column',
+                alignItems: 'center',
+                width: '100%',
+                mb: 2.5,
+              }}
+            >
+              <Typography
+                sx={{
+                  fontFamily: heroFont,
+                  fontSize: '0.86rem',
+                  lineHeight: 1.6,
+                  color: '#949AA6',
+                  maxWidth: '340px',
+                  mb: 2.5,
+                }}
+              >
+                Final-year IT &amp; Management undergraduate at University of Moratuwa building full-stack web &amp; mobile apps, resilient APIs, and secure systems.
+              </Typography>
+
+              <Stack direction="row" spacing={1.2} sx={{ width: '100%', maxWidth: '360px' }}>
+                <Box
+                  component="a"
+                  href="#projects"
+                  sx={{
+                    flex: 1,
+                    py: 1.25,
+                    px: 1.5,
+                    backgroundColor: '#F26430',
+                    color: '#FFFFFF',
+                    textDecoration: 'none',
+                    fontFamily: heroFont,
+                    fontSize: '0.72rem',
+                    fontWeight: 800,
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                    textAlign: 'center',
+                  }}
+                >
+                  Projects
+                </Box>
+                <Box
+                  component="a"
+                  href={CV_PATH}
+                  download="Tharani_Jayathura_Software_Engineer_CV.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  sx={{
+                    flex: 1,
+                    py: 1.25,
+                    px: 1.5,
+                    backgroundColor: '#1F2228',
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    color: '#F5EFE6',
+                    textDecoration: 'none',
+                    fontFamily: heroFont,
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                    textAlign: 'center',
+                  }}
+                >
+                  Download CV
+                </Box>
+              </Stack>
+            </Box>
+
+            {/* Editorial Info Slabs Grid (Desktop & Tablet Landscape) */}
             <Box
               sx={{
+                display: { xs: 'none', md: 'grid' },
                 width: '100%',
-                display: 'grid',
-                gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1fr', lg: '1fr 1fr' },
-                gap: { xs: 2, md: 2, lg: 2.5 },
+                gridTemplateColumns: { md: '1fr', lg: '1fr 1fr' },
+                gap: { md: 2, lg: 2.5 },
               }}
             >
               {/* Bio Slab */}
@@ -421,18 +522,20 @@ const Hero = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.28, ease: 'easeOut' }}
               sx={{
-                mt: 2.5,
+                mt: { xs: 0.5, md: 2.5 },
                 width: '100%',
-                px: { xs: 2.5, md: 3 },
-                py: 2,
-                backgroundColor: 'rgba(18, 20, 24, 0.65)',
-                border: '1px solid rgba(255, 255, 255, 0.06)',
+                maxWidth: { xs: '360px', sm: '460px', md: '100%' },
+                px: { xs: 2, md: 3 },
+                py: { xs: 1.7, md: 2 },
+                backgroundColor: { xs: '#1F2228', md: 'rgba(18, 20, 24, 0.65)' },
+                border: '1px solid rgba(255, 255, 255, 0.08)',
                 borderLeft: '2px solid #F26430',
                 display: 'flex',
                 flexDirection: { xs: 'column', sm: 'row' },
                 alignItems: { xs: 'flex-start', sm: 'center' },
                 justifyContent: 'space-between',
-                gap: 1.5,
+                textAlign: 'left',
+                gap: { xs: 0.8, sm: 1.5 },
                 textDecoration: 'none',
                 transition: 'all 0.25s ease',
                 '&:hover': {
@@ -510,10 +613,11 @@ const Hero = () => {
         </Box>
       </Container>
 
-      {/* Bottom Editorial Bar: Signature Orange CTA Bar (Left) & Meta Tag (Right) */}
+      {/* Bottom Editorial Bar: Desktop Signature Orange CTA Bar & Meta Tag (Hidden on Mobile since CTAs are above the fold) */}
       <Container
         maxWidth={false}
         sx={{
+          display: { xs: 'none', md: 'block' },
           maxWidth: '1400px',
           mx: 'auto',
           px: { xs: 2.5, sm: 4, md: 6 },
