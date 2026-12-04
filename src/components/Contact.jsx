@@ -10,6 +10,7 @@ import {
   Snackbar,
   Alert,
   Stack,
+  CircularProgress,
 } from '@mui/material';
 import {
   LocationOnOutlined,
@@ -34,6 +35,7 @@ const Contact = () => {
   const [openSnackbar, setOpenSnackbar] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState('');
   const [snackbarSeverity, setSnackbarSeverity] = useState('success');
+  const [isSending, setIsSending] = useState(false);
 
   const heroFont = '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 
@@ -42,25 +44,62 @@ const Contact = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.subject || !formData.message) {
+    const { name, email, subject, message } = formData;
+
+    if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
       setSnackbarMessage('Please fill in all required fields.');
       setSnackbarSeverity('error');
       setOpenSnackbar(true);
       return;
     }
 
-    const messageText = `Name: ${formData.name}\nEmail: ${formData.email}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`;
-    const encodedMessage = encodeURIComponent(messageText);
-    const whatsappURL = `https://wa.me/94712599785?text=${encodedMessage}`;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.trim())) {
+      setSnackbarMessage('Please enter a valid email address.');
+      setSnackbarSeverity('error');
+      setOpenSnackbar(true);
+      return;
+    }
 
-    window.open(whatsappURL, '_blank');
+    setIsSending(true);
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/tharanijayathura1@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          _replyto: email.trim(),
+          _subject: `Portfolio Inquiry: ${subject.trim()}`,
+          subject: subject.trim(),
+          message: message.trim(),
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
 
-    setSnackbarMessage('Opening WhatsApp to send your message...');
-    setSnackbarSeverity('success');
-    setOpenSnackbar(true);
-    setFormData({ name: '', email: '', subject: '', message: '' });
+      const data = await response.json();
+      if (!response.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Email delivery failed');
+      }
+
+      setSnackbarMessage('Email sent successfully! I will get back to you soon.');
+      setSnackbarSeverity('success');
+      setOpenSnackbar(true);
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    } catch (error) {
+      console.error('Contact form error:', error);
+      setSnackbarMessage('Failed to send email. Please try again or email tharanijayathura1@gmail.com directly.');
+      setSnackbarSeverity('error');
+      setOpenSnackbar(true);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const handleCloseSnackbar = () => setOpenSnackbar(false);
@@ -493,7 +532,7 @@ const Contact = () => {
                   mb: 3,
                 }}
               >
-                Fill in your inquiry below and connect directly via WhatsApp for a fast response.
+                Send me an email directly through this form — I typically reply within 24 hours.
               </Typography>
 
               <Box
@@ -562,8 +601,10 @@ const Contact = () => {
                 <Box
                   component="button"
                   type="submit"
+                  disabled={isSending}
                   sx={{
-                    cursor: 'pointer',
+                    cursor: isSending ? 'not-allowed' : 'pointer',
+                    opacity: isSending ? 0.75 : 1,
                     mt: 1,
                     width: '100%',
                     py: 1.5,
@@ -582,13 +623,22 @@ const Contact = () => {
                     gap: 1.2,
                     transition: 'all 0.25s ease',
                     '&:hover': {
-                      backgroundColor: '#D94E1F',
-                      '& .send-arrow': { transform: 'translateX(4px)' },
+                      backgroundColor: isSending ? '#F26430' : '#D94E1F',
+                      '& .send-arrow': { transform: isSending ? 'none' : 'translateX(4px)' },
                     },
                   }}
                 >
-                  <span>Send Message</span>
-                  <ArrowForward className="send-arrow" sx={{ fontSize: '1rem', transition: 'transform 0.2s ease' }} />
+                  {isSending ? (
+                    <>
+                      <CircularProgress size={16} sx={{ color: '#FFFFFF' }} />
+                      <span>Sending Email...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Send Email</span>
+                      <ArrowForward className="send-arrow" sx={{ fontSize: '1rem', transition: 'transform 0.2s ease' }} />
+                    </>
+                  )}
                 </Box>
               </Box>
             </Box>
