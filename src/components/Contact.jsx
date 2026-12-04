@@ -1,74 +1,48 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { 
-  Box, 
-  Typography, 
-  TextField, 
-  Button, 
-  Paper, 
-  Grid, 
-  IconButton, 
-  Link, 
+import {
+  Box,
+  Typography,
+  TextField,
+  IconButton,
   Container,
   Snackbar,
   Alert,
   Stack,
-  useTheme,
-  Avatar,
 } from '@mui/material';
 import {
-  Send as SendIcon,
-  LocationOn,
-  Phone,
-  Email,
+  LocationOnOutlined,
+  PhoneOutlined,
+  EmailOutlined,
   LinkedIn,
   GitHub,
   Twitter,
   WhatsApp,
+  ArrowForward,
+  NorthEast,
 } from '@mui/icons-material';
 
 const Contact = () => {
-  const theme = useTheme();
-  const isDark = theme.palette.mode === 'dark';
-  const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
+  const [ref, inView] = useInView({ threshold: 0.08, triggerOnce: true });
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
   });
   const [openSnackbar, setOpenSnackbar] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState('');
   const [snackbarSeverity, setSnackbarSeverity] = useState('success');
 
-  const accentColor = isDark ? '#64ffda' : '#1976d2';
-  const headingStyle = {
-    background: isDark ? 'linear-gradient(90deg, #64ffda, #3b82f6)' : 'none',
-    WebkitBackgroundClip: isDark ? 'text' : 'initial',
-    WebkitTextFillColor: isDark ? 'transparent' : 'initial',
-    color: isDark ? 'transparent' : '#000000',
-  };
-
-  const glassPaper = {
-    p: { xs: 2.5, md: 3.5 },
-    height: '100%',
-    display: 'flex',
-    flexDirection: 'column',
-    backgroundColor: isDark ? 'rgba(17, 34, 64, 0.4)' : 'rgba(255, 255, 255, 0.45)',
-    backdropFilter: 'blur(14px)',
-    WebkitBackdropFilter: 'blur(14px)',
-    borderRadius: '16px',
-    border: isDark ? '1px solid rgba(100, 255, 218, 0.12)' : '1px solid rgba(255, 255, 255, 0.5)',
-    boxShadow: isDark ? '0 12px 40px rgba(0, 0, 0, 0.35)' : '0 12px 40px rgba(0, 0, 0, 0.06)',
-  };
+  const heroFont = '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.subject || !formData.message) {
       setSnackbarMessage('Please fill in all required fields.');
@@ -76,15 +50,14 @@ const Contact = () => {
       setOpenSnackbar(true);
       return;
     }
-    
-    // Create WhatsApp message link
+
     const messageText = `Name: ${formData.name}\nEmail: ${formData.email}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`;
     const encodedMessage = encodeURIComponent(messageText);
     const whatsappURL = `https://wa.me/94712599785?text=${encodedMessage}`;
-    
+
     window.open(whatsappURL, '_blank');
-    
-    setSnackbarMessage('Redirecting to WhatsApp...');
+
+    setSnackbarMessage('Opening WhatsApp to send your message...');
     setSnackbarSeverity('success');
     setOpenSnackbar(true);
     setFormData({ name: '', email: '', subject: '', message: '' });
@@ -93,342 +66,560 @@ const Contact = () => {
   const handleCloseSnackbar = () => setOpenSnackbar(false);
 
   const fadeUp = {
-    hidden: { opacity: 0, y: 35 },
+    hidden: { opacity: 0, y: 20 },
     show: { opacity: 1, y: 0 },
   };
 
   const textFieldStyles = {
     '& .MuiOutlinedInput-root': {
-      borderRadius: '12px',
-      color: isDark ? '#e6f1ff' : '#0f172a',
-      '& fieldset': { 
-        borderColor: isDark ? 'rgba(100, 255, 218, 0.2)' : 'rgba(25, 118, 210, 0.2)',
-        transition: 'border-color 0.2s ease',
-      },
-      '&:hover fieldset': { borderColor: accentColor },
-      '&.Mui-focused fieldset': { borderColor: accentColor },
-    },
-    '& .MuiInputLabel-root': { 
-      color: isDark ? '#8892b0' : '#475569',
+      fontFamily: heroFont,
+      borderRadius: '2px',
+      color: '#F5EFE6',
+      backgroundColor: '#15171B',
       fontSize: '0.9rem',
+      '& fieldset': {
+        borderColor: 'rgba(255, 255, 255, 0.1)',
+      },
+      '&:hover fieldset': {
+        borderColor: 'rgba(255, 255, 255, 0.25)',
+      },
+      '&.Mui-focused fieldset': {
+        borderColor: '#F26430',
+        borderWidth: '1.5px',
+      },
     },
-    '& .MuiInputLabel-root.Mui-focused': { color: accentColor },
+    '& .MuiInputLabel-root': {
+      fontFamily: heroFont,
+      color: '#7E8592',
+      fontSize: '0.84rem',
+    },
+    '& .MuiInputLabel-root.Mui-focused': {
+      color: '#F26430',
+    },
   };
+
+  const contactItems = [
+    {
+      icon: <EmailOutlined sx={{ fontSize: '1.1rem' }} />,
+      label: 'Email',
+      value: 'tharanijayathura1@gmail.com',
+      href: 'mailto:tharanijayathura1@gmail.com',
+    },
+    {
+      icon: <PhoneOutlined sx={{ fontSize: '1.1rem' }} />,
+      label: 'Phone / WhatsApp',
+      value: '+94 71 259 9785',
+      href: 'tel:+94712599785',
+    },
+    {
+      icon: <LocationOnOutlined sx={{ fontSize: '1.1rem' }} />,
+      label: 'Location',
+      value: 'Sri Lanka',
+      href: null,
+    },
+  ];
+
+  const socials = [
+    { icon: <GitHub sx={{ fontSize: '1.1rem' }} />, name: 'GitHub', url: 'https://github.com/tharanijayathura' },
+    { icon: <LinkedIn sx={{ fontSize: '1.1rem' }} />, name: 'LinkedIn', url: 'https://www.linkedin.com/in/tharani-jayathura-96235226b/' },
+    { icon: <Twitter sx={{ fontSize: '1.1rem' }} />, name: 'X / Twitter', url: 'https://x.com/mwgtharani' },
+  ];
 
   return (
     <Box
       id="contact"
+      component="section"
       ref={ref}
       sx={{
-        py: { xs: 8, md: 14 },
         position: 'relative',
+        py: { xs: 7, sm: 9, md: 11, lg: 13 },
+        backgroundColor: '#15171B',
+        borderTop: '1px solid rgba(255, 255, 255, 0.06)',
         overflow: 'hidden',
-        background: isDark ? '#0a192f' : '#f8fafc',
-        transition: 'background 0.3s ease',
       }}
     >
-      <Container maxWidth="lg">
-        {/* Section Header */}
+      <Container
+        maxWidth={false}
+        sx={{
+          maxWidth: '1400px',
+          mx: 'auto',
+          px: { xs: 2, sm: 3.5, md: 4.5, lg: 6 },
+          position: 'relative',
+          zIndex: 2,
+        }}
+      >
+        {/* Top Editorial Header */}
         <Box
           component={motion.div}
           variants={fadeUp}
           initial="hidden"
           animate={inView ? 'show' : 'hidden'}
-          transition={{ duration: 0.55 }}
-          sx={{ mb: 7, textAlign: 'center' }}
+          transition={{ duration: 0.5 }}
+          sx={{
+            display: 'flex',
+            flexDirection: { xs: 'column', md: 'row' },
+            alignItems: { xs: 'flex-start', md: 'flex-end' },
+            justifyContent: 'space-between',
+            gap: 2.5,
+            mb: { xs: 4.5, md: 6 },
+            pb: 3,
+            borderBottom: '1px solid rgba(255, 255, 255, 0.07)',
+          }}
         >
-          <Typography
-            variant="h2"
-            sx={{
-              fontWeight: 400,
-              fontSize: { xs: '2.8rem', md: '4.5rem' },
-              fontFamily: '"Calibre","Inter","San Francisco","SF Pro Text",-apple-system,sans-serif',
-              letterSpacing: '-0.03em',
-              lineHeight: 0.95,
-              mb: 1.5,
-              ...headingStyle,
-            }}
-          >
-            Get In Touch
-          </Typography>
-          <Box sx={{
-            width: 56, height: 4, borderRadius: 2,
-            mx: 'auto',
-            background: isDark
-              ? 'linear-gradient(90deg, #64ffda, #1976d2)'
-              : 'linear-gradient(90deg, #1976d2, #64ffda)',
-          }} />
+          <Box>
+            <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 1.5 }}>
+              <Box sx={{ width: 32, height: 2, backgroundColor: '#F26430' }} />
+              <Typography
+                sx={{
+                  fontFamily: heroFont,
+                  fontSize: '0.74rem',
+                  fontWeight: 800,
+                  letterSpacing: '0.24em',
+                  textTransform: 'uppercase',
+                  color: '#F26430',
+                }}
+              >
+                08 &nbsp;//&nbsp; Get In Touch
+              </Typography>
+            </Stack>
+
+            <Typography
+              variant="h2"
+              sx={{
+                fontFamily: heroFont,
+                fontWeight: 800,
+                fontSize: { xs: '1.85rem', sm: '2.4rem', md: '3rem' },
+                letterSpacing: '-0.03em',
+                lineHeight: 1.08,
+                color: '#F5EFE6',
+              }}
+            >
+              Let&apos;s Build Together
+              <Box component="span" sx={{ color: '#F26430' }}>
+                .
+              </Box>
+            </Typography>
+          </Box>
+
+          <Stack direction="row" alignItems="center" spacing={1.2}>
+            <Box
+              sx={{
+                width: 7,
+                height: 7,
+                borderRadius: '50%',
+                backgroundColor: '#F26430',
+                boxShadow: '0 0 10px rgba(242, 100, 48, 0.75)',
+              }}
+            />
+            <Typography
+              sx={{
+                fontFamily: heroFont,
+                fontSize: '0.74rem',
+                fontWeight: 600,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                color: '#A1A7B3',
+              }}
+            >
+              Available for Engineering Roles &amp; Projects
+            </Typography>
+          </Stack>
         </Box>
 
-        {/* Contact Info and Form Grid */}
-        <Grid container spacing={4} alignItems="stretch">
-          
-          {/* Left Column: Contact Information */}
-          <Grid item xs={12} md={5}>
-            <Box
-              component={motion.div}
-              variants={fadeUp}
-              initial="hidden"
-              animate={inView ? 'show' : 'hidden'}
-              transition={{ delay: 0.1, duration: 0.55 }}
-              sx={{ height: '100%' }}
-            >
-              <Paper elevation={0} sx={glassPaper}>
-                <Typography
-                  variant="h5"
-                  sx={{ 
-                    color: isDark ? '#ffffff' : '#0f172a', 
-                    fontWeight: 700, 
-                    fontSize: '1.15rem',
-                    mb: 2.2 
-                  }}
-                >
-                  Contact Information
-                </Typography>
+        {/* Responsive 2-Column Editorial Grid */}
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', lg: '0.95fr 1.05fr' },
+            gap: { xs: 3, md: 4 },
+            alignItems: 'stretch',
+          }}
+        >
+          {/* LEFT COLUMN: Direct Channels & Socials */}
+          <Box
+            component={motion.div}
+            variants={fadeUp}
+            initial="hidden"
+            animate={inView ? 'show' : 'hidden'}
+            transition={{ duration: 0.55, delay: 0.1 }}
+            sx={{
+              backgroundColor: '#1D2025',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              borderLeft: '2px solid #F26430',
+              p: { xs: 2.5, sm: 3.5, md: 4.5 },
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              gap: 3.5,
+            }}
+          >
+            <Box>
+              <Typography
+                sx={{
+                  fontFamily: heroFont,
+                  fontSize: { xs: '1.25rem', sm: '1.5rem' },
+                  fontWeight: 800,
+                  letterSpacing: '-0.02em',
+                  color: '#F5EFE6',
+                  mb: 1.2,
+                }}
+              >
+                Direct Contact Channels
+              </Typography>
+              <Typography
+                sx={{
+                  fontFamily: heroFont,
+                  fontSize: { xs: '0.88rem', sm: '0.93rem' },
+                  lineHeight: 1.7,
+                  color: '#949AA6',
+                  mb: 3.5,
+                }}
+              >
+                Whether you have a software engineering opportunity, full-stack web or mobile project, or cybersecurity inquiry, feel free to reach out directly.
+              </Typography>
 
-                <Stack spacing={2.5} sx={{ mb: 3 }}>
-                  <Stack direction="row" spacing={2.5} alignItems="flex-start">
-                    <Avatar sx={{ bgcolor: `${accentColor}15`, color: accentColor, width: 44, height: 44 }}>
-                      <Email fontSize="small" />
-                    </Avatar>
-                    <Box>
-                      <Typography variant="body2" sx={{ color: isDark ? '#8892b0' : '#475569', fontWeight: 500 }}>Email</Typography>
-                      <Link 
-                        href="mailto:tharanijayathura1@gmail.com" 
-                        underline="hover" 
-                        sx={{ color: isDark ? '#ccd6f6' : '#0f172a', fontWeight: 600, fontSize: '0.95rem', '&:hover': { color: accentColor } }}
-                      >
-                        tharanijayathura1@gmail.com
-                      </Link>
-                    </Box>
-                  </Stack>
+              {/* Architectural Contact Rows */}
+              <Box sx={{ borderTop: '1px solid rgba(255, 255, 255, 0.07)' }}>
+                {contactItems.map((item) => {
+                  const content = (
+                    <Stack
+                      direction="row"
+                      alignItems="center"
+                      justifyContent="space-between"
+                      spacing={2}
+                      sx={{
+                        py: 2.2,
+                        borderBottom: '1px solid rgba(255, 255, 255, 0.07)',
+                        transition: 'all 0.2s ease',
+                        ...(item.href && {
+                          '&:hover': {
+                            pl: 1,
+                            '& .contact-val': { color: '#F26430' },
+                          },
+                        }),
+                      }}
+                    >
+                      <Stack direction="row" alignItems="center" spacing={2} sx={{ minWidth: 0 }}>
+                        <Box
+                          sx={{
+                            width: 38,
+                            height: 38,
+                            flexShrink: 0,
+                            backgroundColor: '#15171B',
+                            border: '1px solid rgba(255, 255, 255, 0.08)',
+                            color: '#F26430',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                          }}
+                        >
+                          {item.icon}
+                        </Box>
+                        <Box sx={{ minWidth: 0 }}>
+                          <Typography
+                            sx={{
+                              fontFamily: heroFont,
+                              fontSize: '0.68rem',
+                              fontWeight: 700,
+                              letterSpacing: '0.16em',
+                              textTransform: 'uppercase',
+                              color: '#6E7582',
+                              mb: 0.3,
+                            }}
+                          >
+                            {item.label}
+                          </Typography>
+                          <Typography
+                            className="contact-val"
+                            sx={{
+                              fontFamily: heroFont,
+                              fontSize: { xs: '0.86rem', sm: '0.95rem' },
+                              fontWeight: 700,
+                              color: '#F5EFE6',
+                              wordBreak: 'break-word',
+                              transition: 'color 0.2s ease',
+                            }}
+                          >
+                            {item.value}
+                          </Typography>
+                        </Box>
+                      </Stack>
 
-                  <Stack direction="row" spacing={2.5} alignItems="flex-start">
-                    <Avatar sx={{ bgcolor: `${accentColor}15`, color: accentColor, width: 44, height: 44 }}>
-                      <LocationOn fontSize="small" />
-                    </Avatar>
-                    <Box>
-                      <Typography variant="body2" sx={{ color: isDark ? '#8892b0' : '#475569', fontWeight: 500 }}>Location</Typography>
-                      <Typography sx={{ color: isDark ? '#ccd6f6' : '#0f172a', fontWeight: 600, fontSize: '0.95rem' }}>
-                        Matara, Sri Lanka
-                      </Typography>
-                    </Box>
-                  </Stack>
+                      {item.href && (
+                        <NorthEast sx={{ fontSize: '0.95rem', color: '#5E6470', flexShrink: 0 }} />
+                      )}
+                    </Stack>
+                  );
 
-                  <Stack direction="row" spacing={2.5} alignItems="flex-start">
-                    <Avatar sx={{ bgcolor: `${accentColor}15`, color: accentColor, width: 44, height: 44 }}>
-                      <Phone fontSize="small" />
-                    </Avatar>
-                    <Box>
-                      <Typography variant="body2" sx={{ color: isDark ? '#8892b0' : '#475569', fontWeight: 500 }}>Phone / WhatsApp</Typography>
-                      <Link 
-                        href="tel:+94712599785" 
-                        underline="hover" 
-                        sx={{ color: isDark ? '#ccd6f6' : '#0f172a', fontWeight: 600, fontSize: '0.95rem', '&:hover': { color: accentColor } }}
-                      >
-                        +94 71 259 9785
-                      </Link>
+                  return item.href ? (
+                    <Box
+                      key={item.label}
+                      component="a"
+                      href={item.href}
+                      sx={{ textDecoration: 'none', display: 'block' }}
+                    >
+                      {content}
                     </Box>
-                  </Stack>
+                  ) : (
+                    <Box key={item.label}>{content}</Box>
+                  );
+                })}
+              </Box>
+            </Box>
+
+            {/* Bottom Socials & Direct WhatsApp Row */}
+            <Box>
+              <Typography
+                sx={{
+                  fontFamily: heroFont,
+                  fontSize: '0.68rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.2em',
+                  textTransform: 'uppercase',
+                  color: '#6E7582',
+                  mb: 1.5,
+                }}
+              >
+                Profiles &amp; Instant Chat
+              </Typography>
+
+              <Stack
+                direction={{ xs: 'column', sm: 'row' }}
+                alignItems={{ xs: 'stretch', sm: 'center' }}
+                justifyContent="space-between"
+                spacing={1.5}
+              >
+                <Stack direction="row" spacing={1.2}>
+                  {socials.map((s) => (
+                    <IconButton
+                      key={s.name}
+                      component="a"
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={s.name}
+                      sx={{
+                        width: 42,
+                        height: 42,
+                        borderRadius: '2px',
+                        backgroundColor: '#15171B',
+                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        color: '#C7CCD6',
+                        transition: 'all 0.2s ease',
+                        '&:hover': {
+                          borderColor: '#F26430',
+                          color: '#F26430',
+                          backgroundColor: 'rgba(242, 100, 48, 0.08)',
+                        },
+                      }}
+                    >
+                      {s.icon}
+                    </IconButton>
+                  ))}
                 </Stack>
 
-                <Box sx={{ mt: 'auto' }}>
-                  <Typography variant="body2" sx={{ color: isDark ? '#8892b0' : '#475569', mb: 2, fontWeight: 500 }}>
-                    Connect with me:
-                  </Typography>
-                  <Stack direction="row" spacing={1.5}>
-                    {[
-                      { icon: <LinkedIn fontSize="small" />, url: 'https://www.linkedin.com/in/tharani-jayathura-96235226b/' },
-                      { icon: <GitHub fontSize="small" />, url: 'https://github.com/tharanijayathura' },
-                      { icon: <Twitter fontSize="small" />, url: 'https://x.com/mwgtharani' }
-                    ].map((item, idx) => (
-                      <IconButton 
-                        key={idx}
-                        href={item.url} 
-                        target="_blank"
-                        sx={{ 
-                          color: isDark ? '#ccd6f6' : '#0f172a',
-                          backgroundColor: isDark ? 'rgba(100, 255, 218, 0.08)' : 'rgba(25, 118, 210, 0.06)',
-                          border: `1px solid ${isDark ? 'rgba(100, 255, 218, 0.15)' : 'rgba(25, 118, 210, 0.1)'}`,
-                          '&:hover': { 
-                            color: isDark ? '#0a192f' : '#ffffff', 
-                            backgroundColor: accentColor,
-                            borderColor: accentColor,
-                          },
-                          transition: 'all 0.25s ease',
-                        }}
-                      >
-                        {item.icon}
-                      </IconButton>
-                    ))}
-                  </Stack>
-                </Box>
-              </Paper>
-            </Box>
-          </Grid>
-
-          {/* Right Column: Contact Form */}
-          <Grid item xs={12} md={7}>
-            <Box
-              component={motion.div}
-              variants={fadeUp}
-              initial="hidden"
-              animate={inView ? 'show' : 'hidden'}
-              transition={{ delay: 0.2, duration: 0.55 }}
-              sx={{ height: '100%' }}
-            >
-              <Paper elevation={0} sx={glassPaper}>
-                <Typography
-                  variant="h5"
-                  sx={{ 
-                    color: isDark ? '#ffffff' : '#0f172a', 
-                    fontWeight: 700, 
-                    fontSize: '1.15rem',
-                    mb: 2.2 
+                <Box
+                  component="a"
+                  href="https://wa.me/94712599785?text=Hi%20Tharani,%20I%20saw%20your%20portfolio!"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  sx={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 1,
+                    px: 2.4,
+                    py: 1.1,
+                    backgroundColor: '#15171B',
+                    border: '1px solid rgba(242, 100, 48, 0.45)',
+                    color: '#F5EFE6',
+                    textDecoration: 'none',
+                    fontFamily: heroFont,
+                    fontSize: '0.74rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                    transition: 'all 0.22s ease',
+                    '&:hover': {
+                      backgroundColor: '#F26430',
+                      borderColor: '#F26430',
+                      color: '#FFFFFF',
+                    },
                   }}
                 >
-                  Send Me a Message
-                </Typography>
+                  <WhatsApp sx={{ fontSize: '1.05rem' }} />
+                  <span>WhatsApp Chat</span>
+                </Box>
+              </Stack>
+            </Box>
+          </Box>
 
-                <Box component="form" onSubmit={handleSubmit} noValidate sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          {/* RIGHT COLUMN: Matte Architectural Inquiry Form */}
+          <Box
+            component={motion.div}
+            variants={fadeUp}
+            initial="hidden"
+            animate={inView ? 'show' : 'hidden'}
+            transition={{ duration: 0.55, delay: 0.18 }}
+            sx={{
+              backgroundColor: '#1D2025',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              borderTop: '2px solid #F26430',
+              p: { xs: 2.5, sm: 3.5, md: 4.5 },
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+            }}
+          >
+            <Box>
+              <Typography
+                sx={{
+                  fontFamily: heroFont,
+                  fontSize: { xs: '1.25rem', sm: '1.5rem' },
+                  fontWeight: 800,
+                  letterSpacing: '-0.02em',
+                  color: '#F5EFE6',
+                  mb: 1,
+                }}
+              >
+                Send a Message
+              </Typography>
+              <Typography
+                sx={{
+                  fontFamily: heroFont,
+                  fontSize: { xs: '0.86rem', sm: '0.92rem' },
+                  lineHeight: 1.65,
+                  color: '#949AA6',
+                  mb: 3,
+                }}
+              >
+                Fill in your inquiry below and connect directly via WhatsApp for a fast response.
+              </Typography>
+
+              <Box
+                component="form"
+                onSubmit={handleSubmit}
+                noValidate
+                sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}
+              >
+                <Box
+                  sx={{
+                    display: 'grid',
+                    gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+                    gap: 2,
+                  }}
+                >
                   <TextField
                     fullWidth
                     name="name"
                     label="Your Name"
+                    size="small"
                     value={formData.name}
                     onChange={handleChange}
                     variant="outlined"
                     required
-                    size="small"
                     sx={textFieldStyles}
-                    InputProps={{
-                      sx: {
-                        height: 42,
-                        '& .MuiInputBase-input': { fontSize: '0.85rem' },
-                      },
-                    }}
                   />
-
                   <TextField
                     fullWidth
                     name="email"
                     label="Your Email"
+                    size="small"
                     type="email"
                     value={formData.email}
                     onChange={handleChange}
                     variant="outlined"
                     required
-                    size="small"
                     sx={textFieldStyles}
-                    InputProps={{
-                      sx: {
-                        height: 42,
-                        '& .MuiInputBase-input': { fontSize: '0.85rem' },
-                      },
-                    }}
                   />
-
-                  <TextField
-                    fullWidth
-                    name="subject"
-                    label="Subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    variant="outlined"
-                    required
-                    size="small"
-                    sx={textFieldStyles}
-                    InputProps={{
-                      sx: {
-                        height: 42,
-                        '& .MuiInputBase-input': { fontSize: '0.85rem' },
-                      },
-                    }}
-                  />
-
-                  <TextField
-                    fullWidth
-                    name="message"
-                    label="Message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    variant="outlined"
-                    multiline
-                    rows={4}
-                    required
-                    sx={textFieldStyles}
-                    InputProps={{
-                      sx: {
-                        '& textarea': {
-                          fontSize: '0.85rem',
-                          lineHeight: 1.6,
-                        },
-                      },
-                    }}
-                  />
-
-                  <Button
-                    type="submit"
-                    variant="contained"
-                    size="large"
-                    endIcon={<SendIcon />}
-                    sx={{
-                      mt: 1,
-                      background: isDark
-                        ? 'linear-gradient(135deg, #64ffda, #3b82f6)'
-                        : 'linear-gradient(135deg, #1976d2, #0d47a1)',
-                      color: isDark ? '#0a192f' : '#ffffff',
-                      fontWeight: 700,
-                      py: 1.4,
-                      px: 4,
-                      borderRadius: '12px',
-                      textTransform: 'none',
-                      fontSize: '0.95rem',
-                      boxShadow: 'none',
-                      alignSelf: 'flex-start',
-                      '&:hover': {
-                        opacity: 0.9,
-                        boxShadow: isDark
-                          ? '0 4px 20px rgba(100, 255, 218, 0.25)'
-                          : '0 4px 20px rgba(25, 118, 210, 0.25)',
-                      },
-                    }}
-                  >
-                    Send Message
-                  </Button>
                 </Box>
-              </Paper>
+
+                <TextField
+                  fullWidth
+                  name="subject"
+                  label="Subject"
+                  size="small"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  variant="outlined"
+                  required
+                  sx={textFieldStyles}
+                />
+
+                <TextField
+                  fullWidth
+                  name="message"
+                  label="Your Message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  variant="outlined"
+                  multiline
+                  rows={4}
+                  required
+                  sx={textFieldStyles}
+                />
+
+                <Box
+                  component="button"
+                  type="submit"
+                  sx={{
+                    cursor: 'pointer',
+                    mt: 1,
+                    width: '100%',
+                    py: 1.5,
+                    px: 3,
+                    border: 'none',
+                    backgroundColor: '#F26430',
+                    color: '#FFFFFF',
+                    fontFamily: heroFont,
+                    fontSize: '0.78rem',
+                    fontWeight: 800,
+                    letterSpacing: '0.16em',
+                    textTransform: 'uppercase',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 1.2,
+                    transition: 'all 0.25s ease',
+                    '&:hover': {
+                      backgroundColor: '#D94E1F',
+                      '& .send-arrow': { transform: 'translateX(4px)' },
+                    },
+                  }}
+                >
+                  <span>Send Message</span>
+                  <ArrowForward className="send-arrow" sx={{ fontSize: '1rem', transition: 'transform 0.2s ease' }} />
+                </Box>
+              </Box>
             </Box>
-          </Grid>
-        </Grid>
+          </Box>
+        </Box>
       </Container>
 
-      {/* Alert popup notifications */}
+      {/* Matte Toast Notification */}
       <Snackbar
         open={openSnackbar}
-        autoHideDuration={6000}
+        autoHideDuration={5000}
         onClose={handleCloseSnackbar}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       >
         <Alert
           onClose={handleCloseSnackbar}
           severity={snackbarSeverity}
-          sx={{ 
+          sx={{
+            fontFamily: heroFont,
             width: '100%',
-            backgroundColor: snackbarSeverity === 'success' 
-              ? (isDark ? 'rgba(100, 255, 218, 0.25)' : 'rgba(25, 118, 210, 0.95)')
-              : (isDark ? 'rgba(239, 68, 68, 0.25)' : 'rgba(239, 68, 68, 0.95)'),
-            color: '#ffffff',
-            border: `1px solid ${snackbarSeverity === 'success' ? accentColor : '#ef4444'}`,
-            borderRadius: '12px',
-            backdropFilter: 'blur(10px)',
+            backgroundColor: snackbarSeverity === 'success' ? '#1D2025' : '#991B1B',
+            color: '#F5EFE6',
+            border: snackbarSeverity === 'success' ? '1px solid #F26430' : '1px solid #EF4444',
+            borderRadius: '2px',
           }}
         >
           {snackbarMessage}
         </Alert>
       </Snackbar>
 
-      {/* Floating WhatsApp Chat Button */}
+      {/* Sleek Matte-Black & Burnt-Orange Floating WhatsApp Button */}
       <Box
         component={motion.a}
         href="https://wa.me/94712599785?text=Hi%20Tharani,%20I%20saw%20your%20portfolio%20and%20wanted%20to%20connect!"
@@ -436,32 +627,33 @@ const Contact = () => {
         rel="noopener noreferrer"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 1.2, type: 'spring', stiffness: 260, damping: 20 }}
-        whileHover={{ scale: 1.08, boxShadow: '0 8px 25px rgba(37, 211, 102, 0.45)' }}
+        transition={{ delay: 0.9, type: 'spring', stiffness: 260, damping: 22 }}
+        whileHover={{ scale: 1.07 }}
         whileTap={{ scale: 0.95 }}
+        aria-label="Chat on WhatsApp"
         sx={{
           position: 'fixed',
-          bottom: { xs: 20, md: 30 },
-          right: { xs: 20, md: 30 },
-          width: { xs: 50, sm: 60 },
-          height: { xs: 50, sm: 60 },
+          bottom: { xs: 18, md: 28 },
+          right: { xs: 18, md: 28 },
+          width: { xs: 48, sm: 52 },
+          height: { xs: 48, sm: 52 },
           borderRadius: '50%',
-          backgroundColor: '#25D366',
-          color: '#ffffff',
+          backgroundColor: '#1D2025',
+          border: '1.5px solid #F26430',
+          color: '#F5EFE6',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          boxShadow: '0 4px 14px rgba(37, 211, 102, 0.4)',
-          zIndex: 9999,
-          cursor: 'pointer',
-          transition: 'all 0.3s ease',
+          boxShadow: '0 10px 28px rgba(0, 0, 0, 0.55)',
+          zIndex: 1000,
+          transition: 'all 0.25s ease',
           '&:hover': {
-            backgroundColor: '#1DA851',
-          }
+            backgroundColor: '#F26430',
+            color: '#FFFFFF',
+          },
         }}
-        aria-label="Chat on WhatsApp"
       >
-        <WhatsApp sx={{ fontSize: { xs: '1.6rem', sm: '2rem' }, color: '#ffffff' }} />
+        <WhatsApp sx={{ fontSize: { xs: '1.45rem', sm: '1.6rem' } }} />
       </Box>
     </Box>
   );

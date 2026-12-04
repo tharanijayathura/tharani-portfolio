@@ -1,64 +1,120 @@
 import { createTheme } from '@mui/material/styles';
 
-const getTheme = (mode = 'dark') =>
-  createTheme({
+const getTheme = (mode = 'dark') => {
+  const isDark = mode === 'dark';
+
+  return createTheme({
     palette: {
-      mode: mode,
+      mode,
       primary: {
-        main: '#64ffda',
-        contrastText: mode === 'dark' ? '#0a192f' : '#ffffff',
+        main: '#F26430',
+        light: '#FF7D4D',
+        dark: '#D44D1B',
+        contrastText: '#FFFFFF',
       },
       secondary: {
-        main: '#26c6da',
+        main: isDark ? '#262930' : '#212429',
+        light: isDark ? '#323640' : '#3A3F4B',
       },
       background: {
-        default: mode === 'dark' ? '#0a192f' : '#f5f7fa',
-        paper: mode === 'dark' ? '#1e2a3a' : '#ffffff',
+        default: isDark ? '#181A1E' : '#F4F3F1',
+        paper: isDark ? '#212429' : '#FFFFFF',
       },
       text: {
-        primary: mode === 'dark' ? '#ffffff' : '#1a1a1a',
-        secondary: mode === 'dark' ? '#b3c0d0' : '#4a5568',
+        primary: isDark ? '#F5EFE6' : '#181A1E',
+        secondary: isDark ? '#949AA6' : '#525866',
       },
-      gradient: {
-        primary: 'linear-gradient(135deg, #64ffda 0%, #2196f3 100%)',
-        secondary: mode === 'dark' 
-          ? 'linear-gradient(135deg, #0a192f 0%, #1e2a3a 100%)'
-          : 'linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%)',
-      },
+      divider: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(24, 26, 30, 0.1)',
     },
 
     typography: {
-      fontFamily: '"Calibre", "Inter", "San Francisco", "SF Pro Text", -apple-system, sans-serif',
+      fontFamily: '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
       h1: {
-        fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+        fontFamily: '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        fontSize: 'clamp(2.5rem, 5.5vw, 4.6rem)',
         fontWeight: 800,
-        lineHeight: 1.2,
-        letterSpacing: '-0.05em',
+        lineHeight: 1.02,
+        letterSpacing: '-0.035em',
       },
       h2: {
-        fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)',
-        fontWeight: 700,
-        lineHeight: 1.3,
+        fontFamily: '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        fontSize: 'clamp(2rem, 4.2vw, 3.8rem)',
+        fontWeight: 800,
+        lineHeight: 1.05,
+        letterSpacing: '-0.03em',
       },
       h3: {
-        fontSize: 'clamp(1.5rem, 2.5vw, 1.8rem)',
-        fontWeight: 600,
+        fontFamily: '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        fontSize: 'clamp(1.5rem, 3vw, 2.3rem)',
+        fontWeight: 700,
+        lineHeight: 1.15,
+        letterSpacing: '-0.025em',
+      },
+      h4: {
+        fontFamily: '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        fontSize: 'clamp(1.2rem, 2.4vw, 1.65rem)',
+        fontWeight: 700,
+        letterSpacing: '-0.02em',
+      },
+      subtitle1: {
+        fontFamily: '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        fontSize: '1.05rem',
+        fontWeight: 500,
+        lineHeight: 1.6,
       },
       body1: {
-        fontSize: '1.1rem',
+        fontFamily: '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        fontSize: '1.02rem',
+        fontWeight: 400,
+        lineHeight: 1.65,
+      },
+      body2: {
+        fontFamily: '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        fontSize: '0.92rem',
+        fontWeight: 400,
         lineHeight: 1.6,
       },
     },
 
     components: {
+      MuiCssBaseline: {
+        styleOverrides: {
+          html: {
+            scrollBehavior: 'smooth',
+            overflowX: 'clip',
+            backgroundColor: isDark ? '#181A1E' : '#F4F3F1',
+          },
+          body: {
+            overflowX: 'clip',
+            fontFamily: '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+            backgroundColor: isDark ? '#181A1E' : '#F4F3F1',
+            color: isDark ? '#F5EFE6' : '#181A1E',
+            transition: 'background-color 0.3s ease, color 0.3s ease',
+          },
+          '*::-webkit-scrollbar': {
+            width: '7px',
+            height: '7px',
+          },
+          '*::-webkit-scrollbar-track': {
+            background: isDark ? '#181A1E' : '#EAE8E4',
+          },
+          '*::-webkit-scrollbar-thumb': {
+            background: isDark ? 'rgba(242, 100, 48, 0.35)' : 'rgba(242, 100, 48, 0.4)',
+            borderRadius: '9999px',
+          },
+          '*::-webkit-scrollbar-thumb:hover': {
+            background: '#F26430',
+          },
+        },
+      },
       MuiButton: {
         styleOverrides: {
           root: {
-            borderRadius: '4px',
             textTransform: 'none',
+            borderRadius: '4px',
+            fontFamily: '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
             fontWeight: 600,
-            letterSpacing: '0.05em',
-            transition: 'all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1)',
+            transition: 'all 0.25s ease-in-out',
           },
         },
       },
@@ -66,11 +122,12 @@ const getTheme = (mode = 'dark') =>
         styleOverrides: {
           root: {
             backgroundImage: 'none',
-            transition: 'all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1)',
+            transition: 'all 0.25s ease-in-out',
           },
         },
       },
     },
   });
+};
 
 export default getTheme;
